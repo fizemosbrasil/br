@@ -311,7 +311,8 @@
             {id:"tipo", label:"Para quem é?", tipo:"chips", obrigatorio:true, opcoes:["Individual","Familiar","Empresarial / MEI"]},
             {id:"pessoas", label:"Quem vai entrar no plano?", tipo:"saude-pessoas", obrigatorio:true, erro:"Informe a idade de pelo menos uma pessoa."},
             {id:"atual", label:"Já tem plano de saúde?", tipo:"chips", opcoes:["Não tenho","Tenho e quero trocar"]},
-            {id:"operadora", label:"Qual operadora atual? (se tiver)", tipo:"texto", placeholder:"Ex.: Amil, Unimed, SulAmérica…"}
+            {id:"operadora", label:"Qual operadora atual? (se tiver)", tipo:"texto", placeholder:"Ex.: Amil, Unimed, SulAmérica…"},
+            {id:"rede", label:"Tem hospital ou rede de preferência?", tipo:"texto", placeholder:"Ex.: um hospital ou clínica que quer manter"}
           ]},
         { id:"consorcio", nome:"Consórcio", desc:"Imóvel, carro ou moto sem juros", titulo:"Consórcio",
           ajuda:"Conte o que você quer conquistar e quanto cabe na parcela.",
@@ -398,18 +399,18 @@
             html += '<p class="saude-hint" id="saude-hint">Escolha Individual, Familiar ou Empresarial acima e os campos certos aparecem aqui.</p>';
             html += '<div class="subpanel" id="saude-individual">'
               + '<label for="saude-idade-individual">Sua idade</label>'
-              + '<input type="number" id="saude-idade-individual" inputmode="numeric" min="0" max="120" placeholder="Ex.: 35" />'
+              + '<input type="number" id="saude-idade-individual" name="idade-individual" autocomplete="off" inputmode="numeric" min="0" max="120" placeholder="Ex.: 35" />'
               + '</div>';
             html += '<div class="subpanel" id="saude-familiar">'
               + '<label for="saude-idade-titular">Titular <span class="hint">(você) — só a idade</span></label>'
-              + '<input type="number" id="saude-idade-titular" inputmode="numeric" min="0" max="120" placeholder="Ex.: 35" style="margin-bottom:12px" />'
+              + '<input type="number" id="saude-idade-titular" name="idade-titular" autocomplete="off" inputmode="numeric" min="0" max="120" placeholder="Ex.: 35" style="margin-bottom:12px" />'
               + '<div id="familiar-lista"></div>'
               + '<p class="familiar-hint" id="familiar-hint">Preencha a idade do titular para liberar a adição dos familiares.</p>'
               + '<button type="button" class="btn-add" id="btn-add-pessoa" disabled>+ Adicionar pessoa</button>'
               + '</div>';
             html += '<div class="subpanel" id="saude-empresarial">'
               + '<label for="saude-vidas">Quantidade de vidas</label>'
-              + '<input type="number" id="saude-vidas" inputmode="numeric" min="1" placeholder="Ex.: 8" />'
+              + '<input type="number" id="saude-vidas" name="quantidade-vidas" autocomplete="off" inputmode="numeric" min="1" placeholder="Ex.: 8" />'
               + '<p class="familiar-hint" style="margin-top:10px">Depois, preencha seus dados e o CEP abaixo — rua, bairro, cidade e zona preenchem automaticamente para você conferir.</p>'
               + '</div>';
           } else if(c.tipo==="chips" || c.tipo==="chips-multi"){
@@ -419,10 +420,10 @@
             });
             html += "</div>";
           } else if(c.tipo==="cep"){
-            html += '<input type="tel" id="'+fid+'" inputmode="numeric" placeholder="'+esc(c.placeholder||"00000-000")+'" maxlength="9" autocomplete="postal-code" />';
+            html += '<input type="tel" id="'+fid+'" name="'+fid+'" inputmode="numeric" placeholder="'+esc(c.placeholder||"00000-000")+'" maxlength="9" autocomplete="postal-code" />';
             html += '<p class="cep-status" id="cep-'+fid+'"></p>';
           } else {
-            html += '<input type="'+(c.tipo==="numero"?"number":"text")+'" id="'+fid+'" placeholder="'+esc(c.placeholder||"")+'"'+(c.tipo==="numero"?' inputmode="numeric" min="0"':"")+" />";
+            html += '<input type="'+(c.tipo==="numero"?"number":"text")+'" id="'+fid+'" name="'+fid+'" autocomplete="off" placeholder="'+esc(c.placeholder||"")+'"'+(c.tipo==="numero"?' inputmode="numeric" min="0"':"")+" />";
           }
           html += '<p class="error">'+esc(c.erro||"Falta preencher este item.")+"</p></div>";
         });
@@ -474,7 +475,7 @@
       function atualizarVisibilidadeEmpresarial(){
         // Empresarial: somente quantidade de vidas + dados da pessoa + CEP/zona.
         var emp = ehEmpresarial();
-        ["f-saude-atual","f-saude-operadora","f-obs"].forEach(function(id){
+        ["f-saude-atual","f-saude-operadora","f-saude-rede","f-obs"].forEach(function(id){
           var el = document.getElementById(id);
           if(el) el.style.display = emp ? "none" : "";
         });
@@ -491,22 +492,31 @@
         var f = document.getElementById("f-saude-pessoas");
         if(f) f.classList.remove("invalid");
       }
+      var pessoaSeq = 0;
       function adicionarPessoa(parentesco, idade){
         var lista = document.getElementById("familiar-lista");
         var row = document.createElement("div");
         row.className = "pessoa-row";
+        // Cada pessoa tem id/name próprios e autocomplete desligado: sem isso o
+        // navegador do celular trata as idades como o mesmo campo e copia o
+        // valor de uma linha para a outra.
+        pessoaSeq++;
+        var parentescoId = "parentesco-pessoa-"+pessoaSeq;
+        var idadeId = "idade-pessoa-"+pessoaSeq;
         var opcoes = PARENTESCOS.map(function(p){
           return '<option value="'+esc(p)+'"'+(p===parentesco?" selected":"")+">"+esc(p)+"</option>";
         }).join("");
         row.innerHTML =
-          '<div class="mini"><label>Parentesco</label><select aria-label="Parentesco">'+opcoes+"</select></div>"+
-          '<div class="mini"><label>Idade</label><input type="number" inputmode="numeric" min="0" max="120" placeholder="Ex.: 32" aria-label="Idade da pessoa" value="'+esc(idade||"")+'" /></div>'+
+          '<div class="mini"><label for="'+parentescoId+'">Parentesco</label><select id="'+parentescoId+'" name="'+parentescoId+'" autocomplete="off">'+opcoes+"</select></div>"+
+          '<div class="mini"><label for="'+idadeId+'">Idade</label><input type="number" id="'+idadeId+'" name="'+idadeId+'" autocomplete="off" inputmode="numeric" min="0" max="120" placeholder="Ex.: 32" value="'+esc(idade||"")+'" /></div>'+
           '<button type="button" class="btn-remove" aria-label="Remover esta pessoa" title="Remover">×</button>';
         row.querySelector(".btn-remove").addEventListener("click", function(){
           row.remove(); atualizar();
         });
         row.querySelector("input").addEventListener("input", function(){ row.classList.remove("incompleta"); });
         lista.appendChild(row);
+        // Linha nova nasce vazia, nunca com a idade da linha de cima.
+        row.querySelector("input").value = idade || "";
         return row;
       }
       document.getElementById("btn-add-pessoa").addEventListener("click", function(){
@@ -774,7 +784,7 @@
         if(p) linhas.push("", "*Cotação:* " + p.nome);
         if(p){
           p.campos.forEach(function(c){
-            if(ehEmpresarial() && (c.id==="atual" || c.id==="operadora")) return;
+            if(ehEmpresarial() && (c.id==="atual" || c.id==="operadora" || c.id==="rede")) return;
             if(c.tipo==="saude-pessoas"){
               var tipoSaude = escolhas["saude-tipo"] || "";
               if(tipoSaude==="Individual"){
