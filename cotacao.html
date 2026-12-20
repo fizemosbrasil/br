@@ -245,6 +245,14 @@
             {id:"atual", label:"Já tem plano de saúde?", tipo:"chips", opcoes:["Não tenho","Tenho e quero trocar"]},
             {id:"operadora", label:"Qual operadora atual? (se tiver)", tipo:"texto", placeholder:"Ex.: Amil, Unimed, SulAmérica…"}
           ]},
+        { id:"consorcio", nome:"Consórcio", desc:"Imóvel, carro ou moto sem juros", titulo:"Consórcio",
+          ajuda:"Conte o que você quer conquistar e quanto cabe na parcela.",
+          campos:[
+            {id:"bem", label:"O que você quer conquistar?", tipo:"chips", obrigatorio:true, opcoes:["Imóvel","Carro","Moto","Outro bem"]},
+            {id:"credito", label:"Valor do bem / carta de crédito", tipo:"texto", obrigatorio:true, placeholder:"Ex.: R$ 300 mil", erro:"Informe o valor que você procura."},
+            {id:"parcela", label:"Parcela que cabe no bolso", tipo:"chips", opcoes:["Até R$ 500","R$ 500 a R$ 1.000","R$ 1.000 a R$ 2.000","Acima de R$ 2.000","Ainda não sei"]},
+            {id:"prazo", label:"Tem pressa para ser contemplado?", tipo:"chips", opcoes:["Sem pressa","Quero lance para acelerar","Preciso o quanto antes"]}
+          ]},
         { id:"pet", nome:"Saúde pet", desc:"Plano de saúde para cão ou gato", titulo:"Saúde pet",
           ajuda:"Conte do seu pet. A idade e a espécie definem as opções.",
           campos:[
@@ -287,14 +295,6 @@
             {id:"profissao", label:"Sua profissão", tipo:"texto", placeholder:"Ex.: motorista, comerciante…"},
             {id:"objetivo", label:"Principal motivo", tipo:"chips", opcoes:["Proteger minha família","Cobrir financiamento/dívidas","Deixar uma reserva","Outro motivo"]},
             {id:"capital", label:"Valor de proteção que imagina (opcional)", tipo:"chips", opcoes:["Até R$ 100 mil","R$ 100 a R$ 300 mil","R$ 300 a R$ 500 mil","Acima de R$ 500 mil","Quero ajuda para definir"]}
-          ]},
-        { id:"consorcio", nome:"Consórcio", desc:"Imóvel, carro ou moto sem juros", titulo:"Consórcio",
-          ajuda:"Conte o que você quer conquistar e quanto cabe na parcela.",
-          campos:[
-            {id:"bem", label:"O que você quer conquistar?", tipo:"chips", obrigatorio:true, opcoes:["Imóvel","Carro","Moto","Outro bem"]},
-            {id:"credito", label:"Valor do bem / carta de crédito", tipo:"texto", obrigatorio:true, placeholder:"Ex.: R$ 300 mil", erro:"Informe o valor que você procura."},
-            {id:"parcela", label:"Parcela que cabe no bolso", tipo:"chips", opcoes:["Até R$ 500","R$ 500 a R$ 1.000","R$ 1.000 a R$ 2.000","Acima de R$ 2.000","Ainda não sei"]},
-            {id:"prazo", label:"Tem pressa para ser contemplado?", tipo:"chips", opcoes:["Sem pressa","Quero lance para acelerar","Preciso o quanto antes"]}
           ]}
       ];
 
