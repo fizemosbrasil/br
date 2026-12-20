@@ -235,11 +235,11 @@
               <p class="cep-note">Consulta de CEP na base dos Correios (ViaCEP)</p>
               <p class="error">Informe um CEP válido, com 8 números.</p>
             </div>
-            <div class="field" id="f-numero">
-              <label for="numero">Número <span class="hint">(opcional)</span></label>
-              <input type="text" id="numero" name="numero" autocomplete="address-line2" inputmode="numeric" placeholder="Ex.: 123" />
+            <div class="field" id="f-zona">
+              <label for="zona">Zona <span class="hint">(preenche pelo CEP)</span></label>
+              <input type="text" id="zona" name="zona" placeholder="Preenche pelo CEP" />
             </div>
-            <p class="endereco-help"><strong>Confira seu endereço:</strong> ele preenche pelo CEP, mas você pode corrigir qualquer campo.</p>
+            <p class="endereco-help"><strong>Confira seu endereço e a zona:</strong> eles preenchem pelo CEP, mas você pode corrigir qualquer campo.</p>
             <div class="field span-2" id="f-rua">
               <label for="rua">Rua</label>
               <input type="text" id="rua" name="rua" autocomplete="address-line1" placeholder="Preenche pelo CEP — ou digite aqui" />
@@ -589,6 +589,35 @@
         el.value = d.length>5 ? d.slice(0,5)+"-"+d.slice(5) : d;
         return d;
       }
+      // Zona/região derivada do CEP + cidade (o cliente pode corrigir no campo)
+      function semAcento(s){
+        return String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
+      }
+      var REGIOES_GRANDE_SP = [
+        {zona:"Zona Oeste da Grande SP", cidades:["osasco","carapicuiba","barueri","cotia","itapevi","jandira","santana de parnaiba","pirapora do bom jesus","vargem grande paulista"]},
+        {zona:"Zona Norte da Grande SP", cidades:["guarulhos","mairipora","caieiras","franco da rocha","francisco morato","cajamar"]},
+        {zona:"Zona Leste da Grande SP", cidades:["mogi das cruzes","suzano","poa","itaquaquecetuba","ferraz de vasconcelos","aruja","santa isabel","guararema","biritiba mirim","salesopolis"]},
+        {zona:"Zona Sudeste da Grande SP", cidades:["santo andre","sao bernardo do campo","sao caetano do sul","diadema","maua","ribeirao pires","rio grande da serra"]},
+        {zona:"Zona Sudoeste da Grande SP", cidades:["taboao da serra","embu das artes","itapecerica da serra","embu-guacu","sao lourenco da serra","juquitiba"]}
+      ];
+      function derivarZona(cep, cidade, uf){
+        var c = semAcento(cidade), u = (uf||"").toUpperCase();
+        if(c === "sao paulo" && u === "SP"){
+          var faixa = String(cep||"").replace(/\D/g,"").slice(0,2);
+          if(faixa === "01") return "Centro";
+          if(faixa === "02") return "Zona Norte";
+          if(faixa === "03" || faixa === "08") return "Zona Leste";
+          if(faixa === "04") return "Zona Sul";
+          if(faixa === "05") return "Zona Oeste";
+          return "São Paulo/SP";
+        }
+        if(u === "SP"){
+          for(var i=0;i<REGIOES_GRANDE_SP.length;i++){
+            if(REGIOES_GRANDE_SP[i].cidades.indexOf(c) >= 0) return REGIOES_GRANDE_SP[i].zona;
+          }
+        }
+        return cidade && u ? cidade+"/"+u : (cidade || u || "");
+      }
 
       // CEP principal (Seus dados): preenche Rua, Bairro e Cidade/UF para confirmar
       var cepEl = document.getElementById("cep");
@@ -606,14 +635,13 @@
           document.getElementById("bairro").value = end.bairro;
           document.getElementById("cidade").value = end.cidade;
           document.getElementById("uf").value = end.uf;
+          document.getElementById("zona").value = derivarZona(cep, end.cidade, end.uf);
           ["f-cep","f-cidade","f-uf"].forEach(function(id){
             var f = document.getElementById(id); if(f) f.classList.remove("invalid");
           });
-          cepStatusEl.textContent = "Endereço encontrado pelo CEP — confira e corrija se precisar";
+          cepStatusEl.textContent = "Endereço e zona encontrados pelo CEP — confira e corrija se precisar";
           cepStatusEl.className = "cep-status ok";
           atualizar();
-          var numeroEl = document.getElementById("numero");
-          if(document.activeElement === cepEl && !numeroEl.value.trim()) numeroEl.focus();
         }, function(erro){
           if(token !== cepToken || cepEl.value.replace(/\D/g,"") !== cep) return;
           ultimaConsultaFalhou = true;
@@ -663,6 +691,8 @@
           if(end.rua) partes.push(end.rua);
           if(end.bairro) partes.push(end.bairro);
           partes.push(end.cidade+"/"+end.uf);
+          var zonaPainel = derivarZona(cep, end.cidade, end.uf);
+          if(zonaPainel) partes.push(zonaPainel);
           status.textContent = partes.join(" · ");
           status.className = "cep-status ok";
           el.dataset.endereco = partes.join(", ");
@@ -723,7 +753,7 @@
         var whats = whatsEl.value.trim();
         var cep = document.getElementById("cep").value.trim();
         var rua = document.getElementById("rua").value.trim();
-        var numero = document.getElementById("numero").value.trim();
+        var zona = document.getElementById("zona").value.trim();
         var bairro = document.getElementById("bairro").value.trim();
         var cidade = document.getElementById("cidade").value.trim();
         var uf = document.getElementById("uf").value.trim().toUpperCase();
@@ -765,9 +795,9 @@
         if(nome) linhas.push("• Nome: " + nome);
         if(whats) linhas.push("• WhatsApp: " + whats);
         if(cep) linhas.push("• CEP: " + cep);
+        if(zona) linhas.push("• Zona: " + zona);
         var enderecoPartes = [];
-        if(rua) enderecoPartes.push(rua + (numero ? ", " + numero : ""));
-        else if(numero) enderecoPartes.push("Nº " + numero);
+        if(rua) enderecoPartes.push(rua);
         if(bairro) enderecoPartes.push(bairro);
         if(cidade) enderecoPartes.push(cidade + (uf ? "/" + uf : ""));
         else if(uf) enderecoPartes.push(uf);
