@@ -408,12 +408,10 @@
               + '<button type="button" class="btn-add" id="btn-add-pessoa" disabled>+ Adicionar pessoa</button>'
               + '</div>';
             html += '<div class="subpanel" id="saude-empresarial">'
-              + '<div class="grid">'
-              + '<div><label for="saude-vidas">Número de vidas</label>'
-              + '<input type="number" id="saude-vidas" inputmode="numeric" min="1" placeholder="Ex.: 8" /></div>'
-              + '<div><label for="saude-idades-empresa">Idades de cada pessoa</label>'
-              + '<input type="text" id="saude-idades-empresa" inputmode="numeric" placeholder="Ex.: 28, 35, 42, 51" /></div>'
-              + '</div></div>';
+              + '<label for="saude-vidas">Quantidade de vidas</label>'
+              + '<input type="number" id="saude-vidas" inputmode="numeric" min="1" placeholder="Ex.: 8" />'
+              + '<p class="familiar-hint" style="margin-top:10px">Depois, preencha seus dados e o CEP abaixo — rua, bairro, cidade e zona preenchem automaticamente para você conferir.</p>'
+              + '</div>';
           } else if(c.tipo==="chips" || c.tipo==="chips-multi"){
             html += '<div class="chips" role="group" aria-label="'+esc(c.label)+'">';
             c.opcoes.forEach(function(op,i){
@@ -470,6 +468,17 @@
         btn.setAttribute("aria-disabled", liberado ? "false" : "true");
         if(hint) hint.style.display = liberado ? "none" : "";
       }
+      function ehEmpresarial(){
+        return selecionado === "saude" && (escolhas["saude-tipo"] || "") === "Empresarial / MEI";
+      }
+      function atualizarVisibilidadeEmpresarial(){
+        // Empresarial: somente quantidade de vidas + dados da pessoa + CEP/zona.
+        var emp = ehEmpresarial();
+        ["f-saude-atual","f-saude-operadora","f-obs"].forEach(function(id){
+          var el = document.getElementById(id);
+          if(el) el.style.display = emp ? "none" : "";
+        });
+      }
       function atualizarSaudeTipo(){
         var tipo = escolhas["saude-tipo"] || "";
         var mapa = {"Individual":"saude-individual","Familiar":"saude-familiar","Empresarial / MEI":"saude-empresarial"};
@@ -478,6 +487,7 @@
         });
         document.getElementById("saude-hint").style.display = tipo ? "none" : "";
         atualizarFamiliarGate();
+        atualizarVisibilidadeEmpresarial();
         var f = document.getElementById("f-saude-pessoas");
         if(f) f.classList.remove("invalid");
       }
@@ -717,6 +727,7 @@
         });
         document.getElementById("detalhes-help").textContent =
           "Detalhes de " + produtoAtual().nome.toLowerCase() + ". Só o essencial — o resto a gente conversa.";
+        atualizarVisibilidadeEmpresarial();
         atualizar();
         document.getElementById("panel-"+selecionado).scrollIntoView({behavior:"smooth",block:"nearest"});
       }
@@ -763,6 +774,7 @@
         if(p) linhas.push("", "*Cotação:* " + p.nome);
         if(p){
           p.campos.forEach(function(c){
+            if(ehEmpresarial() && (c.id==="atual" || c.id==="operadora")) return;
             if(c.tipo==="saude-pessoas"){
               var tipoSaude = escolhas["saude-tipo"] || "";
               if(tipoSaude==="Individual"){
@@ -775,9 +787,7 @@
                 }).join("; "));
               } else if(tipoSaude==="Empresarial / MEI"){
                 var vidas = document.getElementById("saude-vidas").value.trim();
-                var idadesEmp = document.getElementById("saude-idades-empresa").value.trim();
-                if(vidas) linhas.push("• Número de vidas: " + vidas);
-                if(idadesEmp) linhas.push("• Idades: " + idadesEmp);
+                if(vidas) linhas.push("• Quantidade de vidas: " + vidas);
               }
               return;
             }
@@ -802,7 +812,7 @@
         if(cidade) enderecoPartes.push(cidade + (uf ? "/" + uf : ""));
         else if(uf) enderecoPartes.push(uf);
         if(enderecoPartes.length) linhas.push("• Endereço: " + enderecoPartes.join(" · "));
-        if(obs) linhas.push("• Observação: " + obs);
+        if(obs && !ehEmpresarial()) linhas.push("• Observação: " + obs);
         return linhas.join("\n");
       }
 
@@ -864,12 +874,9 @@
                 }
               } else if(tipoSaude==="Empresarial / MEI"){
                 var vidasEl = document.getElementById("saude-vidas");
-                var idadesEl = document.getElementById("saude-idades-empresa");
                 var vidasOk = vidasEl.value.trim()!=="" && Number(vidasEl.value)>0;
-                if(erroEl) erroEl.textContent = !vidasOk
-                  ? "Informe o número de vidas da empresa."
-                  : "Informe as idades das pessoas, separadas por vírgula.";
-                checar("f-saude-pessoas", vidasOk && idadesEl.value.trim()!=="", !vidasOk ? vidasEl : idadesEl);
+                if(erroEl) erroEl.textContent = "Informe a quantidade de vidas que vai entrar.";
+                checar("f-saude-pessoas", vidasOk, vidasEl);
               } else {
                 if(erroEl) erroEl.textContent = "Escolha Individual, Familiar ou Empresarial acima.";
                 checar("f-saude-pessoas", false, document.getElementById("f-saude-tipo"));
