@@ -1008,6 +1008,17 @@
     .service-photo{height:88px}
     .service h3{padding-top:.55rem}
   }
+
+  /* ---------- Título do banner uniforme (pedido do Gerbson) ----------
+     "e sua empresa!" saiu da letra verde manuscrita e entrou na mesma
+     linha de "sua família", com a mesma fonte, peso e cor azul-marinho
+     do restante do título: linha 1 "Planos de saúde para você," e
+     linha 2 "sua família e sua empresa!", no celular e no computador. */
+  .hero h1{white-space:normal}
+  .hero h1 .line{display:block;white-space:nowrap}
+  @media (max-width:400px){
+    .hero h1{font-size:1.42rem}
+  }
 </style>
 </head>
 <body>
@@ -1042,10 +1053,8 @@
   <div class="hero">
     <div class="hero-grid">
       <div class="hero-copy">
-        <h1><span class="line">Planos de saúde para você,</span> <span class="line">sua família</span>
-          <span class="script"><span>e sua empresa!</span>
-            <svg viewBox="0 0 320 14" preserveAspectRatio="none" aria-hidden="true"><path d="M4 10 C 90 2, 230 2, 316 7" fill="none" stroke="#0A2A5E" stroke-width="4" stroke-linecap="round"/></svg>
-          </span>
+        <h1><span class="line">Planos de saúde para você,</span>
+          <span class="line">sua família e sua empresa!</span>
         </h1>
       </div>
     </div>
