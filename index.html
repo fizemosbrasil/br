@@ -3360,11 +3360,16 @@
     if (reduceMotion) return;
 
     // Os alvos são reconhecidos pelo texto do botão, como o Gerbson
-    // pediu: qualquer "Solicitar Cotação" ou "Simule agora" da página.
+    // pediu: qualquer "Solicitar Cotação" ou "Simule agora" da página,
+    // esteja ele onde estiver na estrutura (não só dentro do <main>),
+    // e sem depender de acento na comparação. Ficam fora só os botões
+    // do próprio balão/painel do Zefo.
     var targets = [];
-    document.querySelectorAll('main a, main button').forEach(function (el) {
-      var label = (el.textContent || '').replace(/\s+/g, ' ').trim();
-      if (/^(solicitar cotação|simule agora)\b/i.test(label)) targets.push(el);
+    document.querySelectorAll('a, button').forEach(function (el) {
+      if (el.closest('#chat-fab, #chat-panel')) return;
+      var label = (el.textContent || '').replace(/\s+/g, ' ').trim()
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      if (/^(solicitar cotacao|simule agora)\b/i.test(label)) targets.push(el);
     });
     if (!targets.length) return;
 
@@ -3378,6 +3383,17 @@
       throwVideo.addEventListener('error', function () {
         throwVideoFailed = true;
       }, true);
+      // No site publicado (principalmente no celular), o navegador pode
+      // adiar o carregamento deste segundo vídeo, que nasce invisível:
+      // ele ficava com readyState baixo para sempre e a sequência nunca
+      // disparava. Mudo por propriedade (exigência do iOS para tocar
+      // sem toque) e carregamento pedido já na abertura da página.
+      throwVideo.muted = true;
+      throwVideo.setAttribute('muted', '');
+      throwVideo.setAttribute('playsinline', '');
+      if (throwVideo.readyState < 2) {
+        try { throwVideo.load(); } catch (e) {}
+      }
     }
 
     // Relógio monotônico: os prazos do lançamento não dependem do
@@ -3389,7 +3405,8 @@
     var impactTimer = null;
     var runwayTimer = null;
     var runwayTarget = null;
-    var seqRaf = null;      // vigia o relógio do vídeo da sequência
+    var seqTimer = null;    // vigia o relógio do vídeo da sequência
+    var nextAttemptAt = 0;  // respiro curto depois de um cancelamento
     var seqSafetyTimer = null;
     var fadeBackTimer = null;
     var checkTimer = null;
@@ -3400,11 +3417,13 @@
     var lastScrollAt = 0;
     var ringAnims = [];
 
+    // Cada pedido remarcar o prazo a partir de agora: rolando, o prazo
+    // empurra para depois da parada (antes, o primeiro pedido vencia e
+    // a conferência acontecia no meio da rolagem, sem nova chamada
+    // garantida quando a pessoa finalmente parava perto do botão).
     function scheduleCheck(delay) {
-      var fireAt = performance.now() + delay;
-      if (checkTimer && nextCheckAt <= fireAt) return;
       window.clearTimeout(checkTimer);
-      nextCheckAt = fireAt;
+      nextCheckAt = performance.now() + delay;
       checkTimer = window.setTimeout(function () {
         checkTimer = null;
         nextCheckAt = 0;
@@ -3431,7 +3450,10 @@
         if (!r.width || !r.height) return;
         var visH = Math.min(r.bottom, vh) - Math.max(r.top, 64);
         var visW = Math.min(r.right, vw) - Math.max(r.left, 0);
-        if (visH < r.height * 0.6 || visW < r.width * 0.6) return;
+        // Parar "perto" do botão já chama o Zefo: basta uma boa parte
+        // dele à vista (antes exigia 60% e ele não jogava quando a
+        // pessoa parava com o botão encostado na borda da tela).
+        if (visH < r.height * 0.35 || visW < r.width * 0.5) return;
         var dx = (r.left + r.width / 2) - ax;
         var dy = (r.top + r.height / 2) - ay;
         var dist = Math.sqrt(dx * dx + dy * dy);
@@ -3485,11 +3507,16 @@
       window.clearTimeout(seqSafetyTimer);
       window.clearTimeout(fadeBackTimer);
       clearRunway();
-      if (seqRaf) { window.cancelAnimationFrame(seqRaf); seqRaf = null; }
+      window.clearInterval(seqTimer); seqTimer = null;
       plane.style.opacity = '0';
       throwing = false;
       endSequenceVideo();
       resumeAvatar();
+      // Cancelar não é o fim: se a pessoa parar perto do botão, ele
+      // tenta de novo sozinho depois de um respiro curto (antes, uma
+      // única falha matava a animação até a próxima rolagem).
+      nextAttemptAt = performance.now() + 1400;
+      scheduleCheck(1500);
     }
     // Encerra o vídeo da sequência e volta, em crossfade, ao vídeo do
     // aceno — o avatar nunca fica congelado nem preso no gesto.
@@ -3518,21 +3545,25 @@
     }
     function throwPlane(btn) {
       var avatar = fab.querySelector('.fab-avatar') || fab;
-      if (!plane.animate || throwVideoFailed) {
-        // Sem animação desenhada ou sem o vídeo da sequência: nada de
-        // aviãozinho surgindo do nada — só a ondulação no botão.
+      if (!plane.animate) {
+        // Navegador sem animação desenhada: só a ondulação no botão.
         landButton(btn);
         scheduleCheck(REPEAT_MS);
         return;
       }
-      if (throwVideo.readyState < 3) {
-        // O vídeo do gesto ainda está carregando: espera um pouco e
-        // tenta de novo, em vez de jogar um aviãozinho falso.
-        scheduleCheck(1000);
-        return;
-      }
       throwing = true;
       plane.style.opacity = '0';
+      if (throwVideoFailed) {
+        // Sem o vídeo da sequência (arquivo não carregou no site
+        // publicado), o aviãozinho ainda sai do avatar e pousa no
+        // botão — a animação nunca some por completo.
+        releasePlane(btn, avatar);
+        return;
+      }
+      // Sem esperar readyState: é o play() que manda carregar o vídeo.
+      // Esperar ele ficar pronto antes de tocar era um impasse no
+      // celular — o navegador adiava o vídeo invisível, o código
+      // adiava o play, e o tchau nunca acontecia no site oficial.
 
       // Tempos do vídeo da sequência (conferidos quadro a quadro):
       //   0,0–1,0s  tchau, e ele termina o tchau;
@@ -3548,36 +3579,60 @@
       // para o gesto ficar tranquilo, sem pressa.
       var RELEASE_AT = 7.72;  // instante em que a mão dele solta
       var RATE = 0.85;
+      var playFailed = false;
       try {
+        throwVideo.muted = true;
         throwVideo.playbackRate = RATE;
-        throwVideo.currentTime = 0;
+        if (throwVideo.currentTime > 0.05) throwVideo.currentTime = 0;
         var played = throwVideo.play();
-        if (played && played.catch) played.catch(function () {});
-      } catch (e) { /* o vigia abaixo encerra se o vídeo não andar */ }
+        if (played && played.catch) {
+          played.catch(function () { playFailed = true; });
+        }
+      } catch (e) { playFailed = true; }
       fab.classList.add('zefo-throwing');
 
       // Vigia pelo relógio do próprio vídeo (não por prazos soltos):
       // o aviãozinho desenhado só nasce no instante em que a mão dele
       // solta, e a sequência cancela se o formulário abrir ou o Zefo
-      // perder o caminho livre no meio do gesto.
+      // perder o caminho livre no meio do gesto. O vigia é um
+      // intervalo (não requestAnimationFrame, que alguns navegadores
+      // seguram) e, se o vídeo não andar — play recusado ou travado
+      // no carregamento —, o aviãozinho voa mesmo assim a partir do
+      // avatar, em vez de a sequência morrer em silêncio.
       var released = false;
+      var lastVideoTime = -1;
+      var lastAdvanceAt = performance.now();
+      function releaseNow() {
+        if (released) return;
+        released = true;
+        window.clearInterval(seqTimer); seqTimer = null;
+        releasePlane(btn, avatar);
+      }
       function watchSequence() {
-        seqRaf = null;
         if (!throwing || released) return;
         if (chatIsOpen() || !fabIsVisible()) { cancelFlight(); return; }
-        if (throwVideo.currentTime >= RELEASE_AT) {
-          released = true;
-          releasePlane(btn, avatar);
-          return;
+        var t = throwVideo.currentTime;
+        if (t >= RELEASE_AT) { releaseNow(); return; }
+        if (t > lastVideoTime + 0.04) {
+          lastVideoTime = t;
+          lastAdvanceAt = performance.now();
+        } else if (playFailed ||
+            performance.now() - lastAdvanceAt > 3000) {
+          releaseNow();
         }
-        seqRaf = window.requestAnimationFrame(watchSequence);
       }
-      seqRaf = window.requestAnimationFrame(watchSequence);
-      // Rede de segurança: se o vídeo travar, não fica preso no gesto.
+      window.clearInterval(seqTimer);
+      seqTimer = window.setInterval(watchSequence, 110);
+      // Rede de segurança: se o vídeo travar, solta o aviãozinho —
+      // nunca fica preso no gesto nem cancela sem mostrar nada.
       window.clearTimeout(seqSafetyTimer);
       seqSafetyTimer = window.setTimeout(function () {
-        if (throwing && !released) cancelFlight();
-      }, (RELEASE_AT / RATE + 2.5) * 1000);
+        if (throwing && !released && !chatIsOpen() && fabIsVisible()) {
+          releaseNow();
+        } else if (throwing && !released) {
+          cancelFlight();
+        }
+      }, (RELEASE_AT / RATE + 3) * 1000);
     }
     // A mão soltou: o aviãozinho desenhado nasce exatamente onde o do
     // vídeo está saindo do quadro (borda esquerda do avatar, x ≈ 4%,
@@ -3586,6 +3641,7 @@
     // do vídeo do aceno, enquanto o aviãozinho segue planando.
     function releasePlane(btn, avatar) {
       window.clearTimeout(seqSafetyTimer);
+      window.clearInterval(seqTimer); seqTimer = null;
       if (idleVideo) {
         try {
           idleVideo.currentTime = 6.0; // sorriso tranquilo, mãos baixas
@@ -3716,11 +3772,17 @@
         scheduleCheck(REPEAT_MS);
       };
       flight.oncancel = function () { flight = null; };
+      // Rede de segurança só deste voo: sem a conferência, o prazo de
+      // um voo cancelado podia cair no meio da sequência seguinte e
+      // matá-la (throwing desligado, vídeo preso no gesto).
+      var myFlight = flight;
       window.setTimeout(function () {
-        if (throwing) {
+        if (throwing && flight === myFlight) {
           throwing = false;
+          flight = null;
           plane.style.opacity = '0';
           clearRunway();
+          endSequenceVideo();
           scheduleCheck(REPEAT_MS);
         }
       }, totalMs + 700);
@@ -3735,6 +3797,8 @@
       }
       var idleFor = performance.now() - lastScrollAt;
       if (idleFor < IDLE_MS) { scheduleCheck(IDLE_MS - idleFor + 30); return; }
+      var waitAttempt = nextAttemptAt - performance.now();
+      if (waitAttempt > 0) { scheduleCheck(waitAttempt + 30); return; }
       var btn = visibleTarget();
       if (!btn) return; // nenhum botão à vista: a rolagem avisa depois
       var sinceImpact = performance.now() - lastImpactAt;
@@ -3766,7 +3830,21 @@
       }
     }, { passive: true });
     document.addEventListener('visibilitychange', function () {
-      if (!document.hidden) scheduleCheck(900);
+      if (!document.hidden) scheduleCheck(700);
+    });
+    // Fim da rolagem por qualquer caminho: scrollend (onde existe),
+    // dedo levantado no celular e volta da página pelo histórico.
+    window.addEventListener('scrollend', function () {
+      scheduleCheck(250);
+    }, { passive: true });
+    window.addEventListener('touchend', function () {
+      scheduleCheck(IDLE_MS + 120);
+    }, { passive: true });
+    window.addEventListener('pageshow', function () {
+      scheduleCheck(700);
+    });
+    window.addEventListener('load', function () {
+      scheduleCheck(700);
     });
     // Botão alvo entrando na tela (âncora, teclado) também chama o Zefo.
     if ('IntersectionObserver' in window) {
@@ -3774,9 +3852,25 @@
         entries.forEach(function (e) {
           if (e.isIntersecting) scheduleCheck(IDLE_MS + 60);
         });
-      }, { threshold: 0.6 });
+      }, { threshold: 0.35 });
       targets.forEach(function (el) { io.observe(el); });
     }
+    // Vigia de reserva, a cada 1,8s: mesmo que algum aviso de rolagem
+    // ou de entrada do botão se perca no site publicado, parar perto
+    // de um botão alvo dispara a sequência em poucos segundos — sem
+    // depender de hover nem de inatividade longa. Ele respeita todas
+    // as travas do maybeThrow (rolando, formulário aberto, movimento
+    // reduzido, respiro entre voos) e percebe rolagem mesmo sem
+    // evento de scroll, comparando a posição da página.
+    var lastSeenScrollY = window.scrollY;
+    window.setInterval(function () {
+      if (window.scrollY !== lastSeenScrollY) {
+        lastSeenScrollY = window.scrollY;
+        lastScrollAt = performance.now();
+        return;
+      }
+      if (!document.hidden && !throwing && visibleTarget()) maybeThrow();
+    }, 1800);
     // Passar o mouse ou focar num botão alvo: uma ondulaçãozinha extra,
     // sem lançamento (o voo é só quando ele para perto do botão).
     targets.forEach(function (btn) {
@@ -3791,8 +3885,8 @@
 
     // Primeira olhada: se já abrir com um botão alvo na tela (o
     // Solicitar Cotação logo abaixo do banner), ele joga o aviãozinho
-    // assim que a página assenta.
-    scheduleCheck(1500);
+    // logo após abrir, assim que a página assenta.
+    scheduleCheck(900);
   })();
 </script>
 </body>
