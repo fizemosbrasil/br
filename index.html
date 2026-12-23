@@ -1763,7 +1763,7 @@
       <div class="q-field" id="f-q-whats">
         <label for="q-whats">Seu WhatsApp <span class="hint">(com DDD)</span></label>
         <input type="tel" id="q-whats" name="whats" autocomplete="tel" inputmode="tel" placeholder="(11) 99999-9999" maxlength="16">
-        <p class="error">Confira o número: DDD + 8 ou 9 dígitos.</p>
+        <p class="error">Confira o número: DDD válido + celular de 9 dígitos começando com 9.</p>
       </div>
       <div class="q-field" id="f-q-cep">
         <label for="q-cep">Seu CEP <span class="hint">(preenche o endereço sozinho)</span></label>
@@ -2379,7 +2379,7 @@
     });
     chatBody.addEventListener('submit', function (e) { e.preventDefault(); });
 
-    // Campos de cada linha. tipo: texto | numero | chips | chips-multi | cep | saude-pessoas
+    // Campos de cada linha. tipo: texto | numero | chips | chips-multi | cep | fixo | saude-pessoas
     var PRODUTOS = [
       { id:'saude', nome:'Plano de saúde', desc:'Individual, família ou empresa', titulo:'Plano de saúde',
         ajuda:'Conte para quem é o plano e as idades. É isso que mais pesa no preço.',
@@ -2412,8 +2412,8 @@
         ajuda:'Modelo, ano e onde o veículo dorme são o ponto de partida da cotação.',
         campos:[
           {id:'veiculo', label:'Marca e modelo do veículo', tipo:'texto', obrigatorio:true, placeholder:'Ex.: Fiat Argo Drive 1.0', erro:'Informe a marca e o modelo do veículo.'},
-          {id:'ano', label:'Ano do veículo', tipo:'numero', obrigatorio:true, placeholder:'Ex.: 2022', erro:'Informe o ano do veículo.'},
-          {id:'cep', label:'CEP onde o veículo dorme', tipo:'cep', placeholder:'00000-000'},
+          {id:'ano', label:'Ano do veículo', tipo:'numero', obrigatorio:true, placeholder:'Ex.: 2022', erro:'Informe um ano válido do veículo.'},
+          {id:'cep', label:'CEP onde o veículo dorme', tipo:'cep', placeholder:'00000-000', erro:'Confira o CEP: são 8 números.'},
           {id:'uso', label:'Como você usa o veículo?', tipo:'chips', opcoes:['Uso particular','Trabalho com ele','Aplicativo (Uber, 99…)']},
           {id:'atual', label:'Já tem seguro?', tipo:'chips', opcoes:['Não tenho','Tenho e quero renovar/trocar']}
         ]},
@@ -2429,7 +2429,7 @@
       { id:'previdencia', grupo:'seguro', nome:'Previdência privada', desc:'Aposentadoria e futuro', titulo:'Previdência privada',
         ajuda:'Sua idade e quanto cabe por mês definem o melhor caminho.',
         campos:[
-          {id:'idade', label:'Sua idade', tipo:'numero', obrigatorio:true, placeholder:'Ex.: 38', erro:'Informe a sua idade.'},
+          {id:'idade', label:'Sua idade', tipo:'numero', obrigatorio:true, placeholder:'Ex.: 38', erro:'Informe uma idade válida, de 0 a 120 anos.'},
           {id:'objetivo', label:'Qual é o objetivo?', tipo:'chips', opcoes:['Aposentadoria','Reserva para o futuro','Estudos dos filhos','Outro objetivo']},
           {id:'aporte', label:'Quanto cabe guardar por mês?', tipo:'chips', obrigatorio:true, opcoes:['Até R$ 200','R$ 200 a R$ 500','R$ 500 a R$ 1.000','Acima de R$ 1.000','Ainda não sei']},
           {id:'atual', label:'Já tem previdência?', tipo:'chips', opcoes:['Não tenho','Tenho e quero revisar']}
@@ -2437,7 +2437,7 @@
       { id:'vida', grupo:'seguro', nome:'Seguro de vida', desc:'Proteção para quem você ama', titulo:'Seguro de vida',
         ajuda:'Idade e profissão são o ponto de partida. O valor da proteção a gente ajusta junto.',
         campos:[
-          {id:'idade', label:'Sua idade', tipo:'numero', obrigatorio:true, placeholder:'Ex.: 40', erro:'Informe a sua idade.'},
+          {id:'idade', label:'Sua idade', tipo:'numero', obrigatorio:true, placeholder:'Ex.: 40', erro:'Informe uma idade válida, de 0 a 120 anos.'},
           {id:'profissao', label:'Sua profissão', tipo:'texto', placeholder:'Ex.: motorista, comerciante…'},
           {id:'objetivo', label:'Principal motivo', tipo:'chips', opcoes:['Proteger minha família','Cobrir financiamento/dívidas','Deixar uma reserva','Outro motivo']},
           {id:'capital', label:'Valor de proteção que imagina (opcional)', tipo:'chips', opcoes:['Até R$ 100 mil','R$ 100 a R$ 300 mil','R$ 300 a R$ 500 mil','Acima de R$ 500 mil','Quero ajuda para definir']}
@@ -2448,6 +2448,11 @@
     var selecionado = null;
     var escolhas = {}; // fid -> valor (chips) ou lista de valores (chips-multi)
     function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+    function numeroAttrs(c){
+      if (c.id==='idade') return ' inputmode="numeric" step="1" min="0" max="120"';
+      if (c.id==='ano') return ' inputmode="numeric" step="1" min="1950" max="' + (new Date().getFullYear()+1) + '"';
+      return ' inputmode="numeric" step="1" min="0"';
+    }
 
     PRODUTOS.forEach(function(p){
       var btn = document.createElement('button');
@@ -2468,23 +2473,23 @@
       p.campos.forEach(function(c){
         var fid = p.id + '-' + c.id;
         html += '<div class="q-field" id="f-' + fid + '">';
-        html += '<span class="q-label"' + (c.tipo==='chips'||c.tipo==='chips-multi'||c.tipo==='saude-pessoas' ? '' : '') + '>' + esc(c.label) + (c.obrigatorio ? '' : ' <span class="hint">(opcional)</span>') + '</span>';
+        html += '<span class="q-label"' + (c.tipo==='chips'||c.tipo==='chips-multi'||c.tipo==='saude-pessoas' ? '' : '') + '>' + esc(c.label) + (c.obrigatorio || c.tipo==='fixo' ? '' : ' <span class="hint">(opcional)</span>') + '</span>';
         if (c.tipo === 'saude-pessoas') {
           html += '<p class="q-hint" id="saude-hint">Escolha Individual, Familiar ou Empresarial acima e os campos certos aparecem aqui.</p>';
           html += '<div class="q-subpanel" id="saude-individual">'
             + '<label for="saude-idade-individual">Sua idade</label>'
-            + '<input type="number" id="saude-idade-individual" name="idade-individual" autocomplete="off" inputmode="numeric" min="0" max="120" placeholder="Ex.: 35">'
+            + '<input type="number" id="saude-idade-individual" name="idade-individual" autocomplete="off" inputmode="numeric" step="1" min="0" max="120" placeholder="Ex.: 35">'
             + '</div>';
           html += '<div class="q-subpanel" id="saude-familiar">'
             + '<label for="saude-idade-titular">Titular <span class="hint">(você) — só a idade</span></label>'
-            + '<input type="number" id="saude-idade-titular" name="idade-titular" autocomplete="off" inputmode="numeric" min="0" max="120" placeholder="Ex.: 35">'
+            + '<input type="number" id="saude-idade-titular" name="idade-titular" autocomplete="off" inputmode="numeric" step="1" min="0" max="120" placeholder="Ex.: 35">'
             + '<div id="familiar-lista"></div>'
             + '<p class="q-hint" id="familiar-hint" style="margin-top:.6rem">Preencha a idade do titular para liberar a adição dos familiares.</p>'
             + '<button type="button" class="btn-add" id="btn-add-pessoa" disabled>+ Adicionar pessoa</button>'
             + '</div>';
           html += '<div class="q-subpanel" id="saude-empresarial">'
             + '<label for="saude-vidas">Quantidade de vidas</label>'
-            + '<input type="number" id="saude-vidas" name="quantidade-vidas" autocomplete="off" inputmode="numeric" min="1" placeholder="Ex.: 8">'
+            + '<input type="number" id="saude-vidas" name="quantidade-vidas" autocomplete="off" inputmode="numeric" step="1" min="1" placeholder="Ex.: 8">'
             + '<p class="q-hint" style="margin-top:.6rem">Depois, preencha seus dados e o CEP abaixo — rua, bairro, cidade e zona preenchem automaticamente para você conferir.</p>'
             + '</div>';
         } else if (c.tipo === 'chips' || c.tipo === 'chips-multi') {
@@ -2499,7 +2504,7 @@
           html += '<input type="tel" id="' + fid + '" name="' + fid + '" inputmode="numeric" placeholder="' + esc(c.placeholder || '00000-000') + '" maxlength="9" autocomplete="postal-code" aria-label="' + esc(c.label) + '">';
           html += '<p class="cep-status" id="cep-' + fid + '"></p>';
         } else {
-          html += '<input type="' + (c.tipo==='numero' ? 'number' : 'text') + '" id="' + fid + '" name="' + fid + '" autocomplete="off" placeholder="' + esc(c.placeholder || '') + '"' + (c.tipo==='numero' ? ' inputmode="numeric" min="0"' : '') + ' aria-label="' + esc(c.label) + '">';
+          html += '<input type="' + (c.tipo==='numero' ? 'number' : 'text') + '" id="' + fid + '" name="' + fid + '" autocomplete="off" placeholder="' + esc(c.placeholder || '') + '"' + (c.tipo==='numero' ? numeroAttrs(c) : '') + ' aria-label="' + esc(c.label) + '">';
         }
         html += '<p class="error">' + esc(c.erro || 'Falta preencher este item.') + '</p></div>';
       });
@@ -2521,7 +2526,20 @@
 
     // Plano de saúde: Individual / Familiar / Empresarial-MEI
     var PARENTESCOS = ['Cônjuge','Filho(a)','Pai','Mãe','Irmão(ã)','Outro'];
-    function idadeValida(v){ return v!=='' && !isNaN(Number(v)) && Number(v)>=0 && Number(v)<=120; }
+    function inteiroNaFaixa(v,min,max){ return /^\d+$/.test(v) && Number(v)>=min && Number(v)<=max; }
+    function idadeValida(v){ return inteiroNaFaixa(v,0,120); }
+    function anoVeiculoValido(v){ return inteiroNaFaixa(v,1950,new Date().getFullYear()+1); }
+    function vidasValida(v){ return /^\d+$/.test(v) && Number(v)>=1; }
+    function numeroValido(c,v){
+      if (c.id==='ano') return anoVeiculoValido(v);
+      if (c.id==='idade') return idadeValida(v);
+      return inteiroNaFaixa(v,0,Number.MAX_SAFE_INTEGER);
+    }
+    var DDDS_VALIDOS = {};
+    ('11,12,13,14,15,16,17,18,19,21,22,24,27,28,31,32,33,34,35,37,38,41,42,43,44,45,46,47,48,49,51,53,54,55,61,62,63,64,65,66,67,68,69,71,73,74,75,77,79,81,82,83,84,85,86,87,88,89,91,92,93,94,95,96,97,98,99').split(',').forEach(function(d){ DDDS_VALIDOS[d]=true; });
+    function whatsValido(digitos){
+      return digitos.length===11 && !!DDDS_VALIDOS[digitos.slice(0,2)] && digitos.charAt(2)==='9';
+    }
     function fmtIdade(v){ return Number(v)===1 ? '1 ano' : v + ' anos'; }
     function pessoasFamiliar(){
       var lista = [];
@@ -2582,7 +2600,7 @@
       }).join('');
       row.innerHTML =
         '<div><label for="' + parentescoId + '">Parentesco</label><select id="' + parentescoId + '" name="' + parentescoId + '" autocomplete="off">' + opcoes + '</select></div>' +
-        '<div><label for="' + idadeId + '">Idade</label><input type="number" id="' + idadeId + '" name="' + idadeId + '" autocomplete="off" inputmode="numeric" min="0" max="120" placeholder="Ex.: 32" value="' + esc(idade || '') + '"></div>' +
+        '<div><label for="' + idadeId + '">Idade</label><input type="number" id="' + idadeId + '" name="' + idadeId + '" autocomplete="off" inputmode="numeric" step="1" min="0" max="120" placeholder="Ex.: 32" value="' + esc(idade || '') + '"></div>' +
         '<button type="button" class="btn-remove" aria-label="Remover esta pessoa" title="Remover">×</button>';
       row.querySelector('.btn-remove').addEventListener('click', function(){
         row.remove(); atualizar();
@@ -2708,7 +2726,17 @@
     // CEP principal (Seus dados): preenche Rua, Bairro, Cidade/UF e Zona
     var cepEl = document.getElementById('q-cep');
     var cepStatusEl = document.getElementById('cep-q-cep');
-    var cepToken = 0, ultimoCepConsultado = '', ultimaConsultaFalhou = false;
+    var cepToken = 0, ultimoCepConsultado = '', ultimaConsultaFalhou = false, cepEnderecoAtual = '';
+    // Endereço que veio de um CEP não pode sobreviver à troca desse CEP:
+    // apaga rua/bairro/cidade/UF/zona para o resumo não ir com endereço velho.
+    // Endereço digitado à mão (sem consulta que tenha preenchido) é preservado.
+    function limparEnderecoDoCep(){
+      if (!cepEnderecoAtual) return;
+      ['q-rua','q-bairro','q-cidade','q-uf','q-zona'].forEach(function(id){
+        document.getElementById(id).value = '';
+      });
+      cepEnderecoAtual = '';
+    }
     function buscarCepPrincipal(cep){
       var token = ++cepToken;
       ultimoCepConsultado = cep;
@@ -2722,6 +2750,7 @@
         document.getElementById('q-cidade').value = end.cidade;
         document.getElementById('q-uf').value = end.uf;
         document.getElementById('q-zona').value = derivarZona(cep, end.cidade, end.uf);
+        cepEnderecoAtual = cep;
         ['f-q-cep','f-q-cidade','f-q-uf'].forEach(function(id){
           var f = document.getElementById(id); if (f) f.classList.remove('invalid');
         });
@@ -2731,6 +2760,7 @@
       }, function(erro){
         if (token!==cepToken || cepEl.value.replace(/\D/g,'')!==cep) return;
         ultimaConsultaFalhou = true;
+        limparEnderecoDoCep();
         cepStatusEl.className = 'cep-status err';
         cepStatusEl.textContent = (erro && erro.motivo==='nao-encontrado')
           ? 'CEP não encontrado. Confira os números ou preencha o endereço manualmente abaixo.'
@@ -2743,9 +2773,12 @@
       if (d.length < 8){
         cepToken++;
         ultimoCepConsultado = '';
+        ultimaConsultaFalhou = false;
+        limparEnderecoDoCep();
         cepStatusEl.textContent = 'Digite o CEP e confira o endereço que aparecer abaixo.';
         cepStatusEl.className = 'cep-status';
       } else if (d!==ultimoCepConsultado || ultimaConsultaFalhou){
+        limparEnderecoDoCep();
         buscarCepPrincipal(d);
       }
       atualizar();
@@ -2762,6 +2795,11 @@
     document.querySelectorAll('input[id$="-cep"]:not(#q-cep)').forEach(function(el){
       el.addEventListener('input', function(){
         var d = mascaraCep(el);
+        delete el.dataset.endereco;
+        if (d.length < 8){
+          var status = document.getElementById('cep-' + el.id);
+          if (status){ status.textContent = ''; status.className = 'cep-status'; }
+        }
         atualizar();
         if (d.length===8) buscarCepPainel(el,d);
       });
@@ -2769,6 +2807,7 @@
     function buscarCepPainel(el,cep){
       var status = document.getElementById('cep-' + el.id);
       if (!status) return;
+      delete el.dataset.endereco;
       status.textContent = 'Buscando o endereço pelo CEP…';
       status.className = 'cep-status';
       consultarCep(cep).then(function(end){
@@ -2952,13 +2991,13 @@
       }
       if (p){
         p.campos.forEach(function(c){
-          if (!c.obrigatorio) return;
+          if (c.tipo!=='saude-pessoas' && !c.obrigatorio && c.tipo!=='cep' && c.tipo!=='numero') return;
           if (c.tipo==='saude-pessoas'){
             var tipoSaude = escolhas['saude-tipo'] || '';
             var erroEl = document.querySelector('#f-saude-pessoas .error');
             if (tipoSaude==='Individual'){
               var idadeInd = document.getElementById('saude-idade-individual');
-              if (erroEl) erroEl.textContent = 'Informe a sua idade.';
+              if (erroEl) erroEl.textContent = 'Informe uma idade válida, de 0 a 120 anos.';
               checar('f-saude-pessoas', idadeValida(idadeInd.value.trim()), idadeInd);
             } else if (tipoSaude==='Familiar'){
               var incompletas = 0, primeiraIncompleta = null;
@@ -2970,18 +3009,18 @@
               });
               var titularEl = document.getElementById('saude-idade-titular');
               if (!idadeValida(titularEl.value.trim())){
-                if (erroEl) erroEl.textContent = 'Informe primeiro a idade do titular.';
+                if (erroEl) erroEl.textContent = 'Informe uma idade válida do titular, de 0 a 120 anos.';
                 checar('f-saude-pessoas', false, titularEl);
               } else if (incompletas > 0){
-                if (erroEl) erroEl.textContent = 'Falta a idade de uma pessoa adicionada — informe ou remova a linha.';
+                if (erroEl) erroEl.textContent = 'Confira a idade de uma pessoa adicionada — informe uma idade válida ou remova a linha.';
                 checar('f-saude-pessoas', false, primeiraIncompleta);
               } else {
                 checar('f-saude-pessoas', true, null);
               }
             } else if (tipoSaude==='Empresarial / MEI'){
               var vidasEl = document.getElementById('saude-vidas');
-              var vidasOk = vidasEl.value.trim()!=='' && Number(vidasEl.value) > 0;
-              if (erroEl) erroEl.textContent = 'Informe a quantidade de vidas que vai entrar.';
+              var vidasOk = vidasValida(vidasEl.value.trim());
+              if (erroEl) erroEl.textContent = 'Informe a quantidade de vidas (número inteiro, pelo menos 1).';
               checar('f-saude-pessoas', vidasOk, vidasEl);
             } else {
               if (erroEl) erroEl.textContent = 'Escolha Individual, Familiar ou Empresarial acima.';
@@ -2990,15 +3029,16 @@
             return;
           }
           var v = valorCampo(p,c);
+          if (!c.obrigatorio && !v) return;
           var valido = !!v;
           if (c.tipo==='cep') valido = v.replace(/\D/g,'').length===8;
-          if (c.tipo==='numero') valido = !!v && Number(v) > 0;
+          if (c.tipo==='numero') valido = numeroValido(c,v);
           checar('f-' + p.id + '-' + c.id, valido, document.getElementById(p.id + '-' + c.id));
         });
       }
       checar('f-q-nome', document.getElementById('q-nome').value.trim().length>=2, document.getElementById('q-nome'));
       var digitos = whatsEl.value.replace(/\D/g,'');
-      checar('f-q-whats', digitos.length===10 || digitos.length===11, whatsEl);
+      checar('f-q-whats', whatsValido(digitos), whatsEl);
       checar('f-q-cep', cepEl.value.replace(/\D/g,'').length===8, cepEl);
       checar('f-q-cidade', document.getElementById('q-cidade').value.trim().length>=2, document.getElementById('q-cidade'));
       checar('f-q-uf', /^[A-Za-z]{2}$/.test(document.getElementById('q-uf').value.trim()), document.getElementById('q-uf'));
