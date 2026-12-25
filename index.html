@@ -324,8 +324,9 @@
   .car-btn:hover{border-color:var(--green-bright);color:var(--green)}
   .car-prev{left:-14px}.car-next{right:-14px}
   .car-dots{display:flex;justify-content:center;gap:.45rem;margin-top:1rem}
-  .car-dots button{width:9px;height:9px;border-radius:50%;border:0;padding:0;background:#C4D6EC;cursor:pointer}
-  .car-dots button.active{background:var(--navy)}
+  .car-dots button{width:32px;height:32px;min-width:32px;min-height:32px;border-radius:50%;border:0;padding:0;background:transparent;cursor:pointer;position:relative;flex:0 0 auto}
+  .car-dots button::after{content:"";position:absolute;left:50%;top:50%;width:9px;height:9px;border-radius:50%;background:#C4D6EC;transform:translate(-50%,-50%)}
+  .car-dots button.active::after{background:var(--navy)}
   .google-link{display:inline-flex;align-items:center;gap:.5rem;margin-top:1.1rem;color:var(--navy);font-weight:700;font-size:.92rem;text-decoration:none}
   .google-link:hover{color:var(--green);text-decoration:underline}
   /* Lembrancinhas: vídeos reais do destaque "Mimos" do @fizemos_oficial,
