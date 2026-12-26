@@ -62,12 +62,17 @@
   .faq-more{color:var(--green);font-weight:700;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
 
   /* FAQ carrossel lento + pesquisa (26/12) */
-  .faq-search{max-width:640px;margin:0 auto 1.4rem;position:relative;text-align:left}
-  .faq-search label{display:block;font-weight:700;color:var(--navy);margin-bottom:.4rem}
-  .faq-search input{width:100%;min-height:52px;padding:.8rem 1rem;border:2px solid var(--line);border-radius:14px;font:inherit;background:#fff;color:var(--ink)}
-  .faq-search input:focus{outline:3px solid var(--green-bright);outline-offset:2px;border-color:var(--green)}
-  .faq-search-help{color:var(--ink-soft);font-size:.88rem;margin-top:.4rem}
-  .faq-suggestions{position:absolute;left:0;right:0;top:calc(100% - 1.2rem);background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px rgba(6,30,69,.18);overflow:hidden;z-index:5}
+  /* Pesquisa bem visivel (faq-busca-visivel-26-12): cartao azul-marinho, campo grande com lupa */
+  .faq-search{max-width:760px;margin:0 auto 1.6rem;position:relative;text-align:left;background:linear-gradient(135deg,var(--navy-deep),var(--navy));border-radius:22px;padding:1.25rem 1.25rem 1.1rem;box-shadow:0 18px 40px rgba(6,30,69,.28)}
+  .faq-search label{display:block;font-weight:800;color:#fff;font-size:1.18rem;margin-bottom:.65rem}
+  .faq-search-box{position:relative}
+  .faq-search-box svg{position:absolute;left:1.05rem;top:50%;transform:translateY(-50%);width:26px;height:26px;color:var(--green);pointer-events:none}
+  .faq-search input{width:100%;min-height:64px;padding:.95rem 1.1rem .95rem 3.4rem;border:3px solid var(--green-bright);border-radius:16px;font:inherit;font-size:1.1rem;background:#fff;color:var(--ink);box-shadow:0 6px 18px rgba(6,30,69,.25)}
+  .faq-search input::placeholder{color:var(--ink-soft);opacity:1}
+  .faq-search input:focus{outline:4px solid rgba(31,168,79,.45);outline-offset:2px;border-color:var(--green)}
+  .faq-search-help{color:#DCE9F8;font-size:.95rem;margin-top:.6rem}
+  .faq-suggestions{position:absolute;left:1.25rem;right:1.25rem;top:calc(100% - .7rem);background:#fff;border:2px solid var(--green-bright);border-radius:16px;box-shadow:0 18px 40px rgba(6,30,69,.30);overflow:hidden;z-index:6}
+  @media (max-width:560px){.faq-search{padding:1rem 1rem .9rem;border-radius:18px}.faq-search label{font-size:1.08rem}.faq-search input{min-height:60px;font-size:1.02rem;padding-left:3.2rem}.faq-suggestions{left:1rem;right:1rem}}
   .faq-suggestions a{display:flex;flex-direction:column;gap:.15rem;padding:.85rem 1rem;min-height:44px;color:var(--navy);text-decoration:none;border-top:1px solid var(--line)}
   .faq-suggestions a:first-child{border-top:0}
   .faq-suggestions a:hover,.faq-suggestions a:focus{background:var(--green-soft)}
@@ -1927,8 +1932,11 @@ a,button{min-height:44px}
       <h2 id="faq-title">Perguntas frequentes</h2>
       <p class="faq-sub">As dúvidas que mais travam a cotação, respondidas direto ao ponto pela equipe Fizemos — explicando o que cobre e o que não cobre.</p>
       <div class="faq-search" role="search">
-        <label for="faq-busca">Pesquisar pergunta</label>
-        <input id="faq-busca" type="search" autocomplete="off" placeholder="Digite: plano, seguro, consórcio, pet…" aria-describedby="faq-busca-ajuda" aria-controls="faq-sugestoes" aria-expanded="false">
+        <label for="faq-busca">Qual é a sua dúvida?</label>
+        <div class="faq-search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.8-3.8"></path></svg>
+          <input id="faq-busca" type="search" autocomplete="off" placeholder="Digite sua dúvida: plano, consórcio, seguro…" aria-describedby="faq-busca-ajuda" aria-controls="faq-sugestoes" aria-expanded="false">
+        </div>
         <p id="faq-busca-ajuda" class="faq-search-help">Comece a digitar e toque numa sugestão para abrir a resposta.</p>
         <div id="faq-sugestoes" class="faq-suggestions" role="listbox" aria-label="Sugestões de perguntas" hidden></div>
         <p id="faq-sem-resultado" class="faq-empty" hidden>Nenhuma pergunta encontrada. Chama a equipe Fizemos no WhatsApp que a gente responde.</p>
@@ -4622,32 +4630,89 @@ a,button{min-height:44px}
   }
   var track=document.getElementById("faq-track"),dots=document.getElementById("faq-dots"),carousel=document.getElementById("faq-carrossel");
   if(track&&carousel){
-    var cards=Array.prototype.slice.call(track.children),pos=0,timer=null,reduzido=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    function maxPos(){var w=carousel.clientWidth,card=cards[0]?cards[0].offsetWidth+16:340;var vis=Math.max(1,Math.floor(w/card));return Math.max(0,cards.length-vis);}
-    function go(n){pos=Math.max(0,Math.min(n,maxPos()));var card=cards[0]?cards[0].offsetWidth+16:340;track.style.transform="translateX("+(-pos*card)+"px)";if(dots){Array.prototype.forEach.call(dots.children,function(d,i){d.classList.toggle("active",i===pos);d.setAttribute("aria-current",i===pos?"true":"false");});}}
-    function buildDots(){if(!dots)return;dots.innerHTML="";for(var i=0;i<=maxPos();i++){(function(i){var b=document.createElement("button");b.type="button";b.setAttribute("aria-label","Ir para pergunta "+(i+1));b.addEventListener("click",function(){go(i);restart();});dots.appendChild(b);})(i);}go(Math.min(pos,maxPos()));}
-    function next(){go(pos>=maxPos()?0:pos+1);}
-    function start(){if(reduzido||timer)return;timer=setInterval(next,4500);}
+    /* Clique + loop infinito (faq-clique-loop-26-12):
+       - Clique sem arrastar abre a pagina: o ponteiro so e capturado depois
+         que o arrastar passa do limiar; antes disso o clique e natural do link.
+       - Loop continuo: clones dos 15 cartoes antes e depois dos reais; ao
+         passar do ultimo, o primeiro ja vem em seguida (clone identico) e a
+         posicao e normalizada sem transicao, sem voltar tudo (sem rewind). */
+    var originais=Array.prototype.slice.call(track.children),total=originais.length;
+    function clonar(card){
+      var c=card.cloneNode(true);
+      c.classList.add("faq-clone");c.setAttribute("aria-hidden","true");
+      Array.prototype.forEach.call(c.querySelectorAll("a"),function(a){a.setAttribute("tabindex","-1");});
+      return c;
+    }
+    for(var ci=total-1;ci>=0;ci--)track.insertBefore(clonar(originais[ci]),track.firstChild);
+    originais.forEach(function(card){track.appendChild(clonar(card));});
+    var cards=Array.prototype.slice.call(track.children);
+    var pos=total,timer=null,normalizeTimer=null;
+    var reduzido=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var pausaHover=false,pausaFoco=false;
+    function cardW(){return cards[0]?cards[0].offsetWidth+16:340;}
+    function indice(){return ((pos-total)%total+total)%total;}
+    function aplicar(animar){
+      if(animar===false)track.classList.add("faq-no-transition");
+      track.style.transform="translateX("+(-pos*cardW())+"px)";
+      if(dots){var atual=indice();Array.prototype.forEach.call(dots.children,function(d,i){d.classList.toggle("active",i===atual);d.setAttribute("aria-current",i===atual?"true":"false");});}
+      if(animar===false){void track.offsetWidth;track.classList.remove("faq-no-transition");}
+    }
+    function normalizar(){
+      if(pos>=total*2)pos-=total;
+      else if(pos<total)pos+=total;
+      else return;
+      aplicar(false);
+    }
+    function agendarNormalizar(){
+      if(normalizeTimer)clearTimeout(normalizeTimer);
+      if(pos>=total&&pos<total*2)return;
+      normalizeTimer=setTimeout(normalizar,reduzido?0:850);
+    }
+    function go(n){
+      if(normalizeTimer)clearTimeout(normalizeTimer);
+      pos=n;aplicar(true);agendarNormalizar();
+    }
+    function buildDots(){
+      if(!dots)return;dots.innerHTML="";
+      for(var i=0;i<total;i++){(function(i){
+        var b=document.createElement("button");b.type="button";
+        b.setAttribute("aria-label","Ir para pergunta "+(i+1));
+        b.addEventListener("click",function(){
+          var delta=i-indice();
+          if(delta>total/2)delta-=total;
+          if(delta<-total/2)delta+=total;
+          go(pos+delta);restart();
+        });
+        dots.appendChild(b);
+      })(i);}
+      aplicar(false);
+    }
+    function next(){go(pos+1);}
+    function start(){if(reduzido||timer||pausaHover||pausaFoco)return;timer=setInterval(next,4500);}
     function stop(){if(timer){clearInterval(timer);timer=null;}}
     function restart(){stop();start();}
-    carousel.addEventListener("mouseenter",stop);carousel.addEventListener("mouseleave",start);
-    carousel.addEventListener("focusin",stop);carousel.addEventListener("focusout",start);
-    /* Swipe/arrastar de verdade (faq-swipe-26-12): dedo no celular e mouse no computador.
-       touch-action:pan-y deixa a rolagem vertical da página livre e entrega o horizontal aqui. */
+    carousel.addEventListener("mouseenter",function(){pausaHover=true;stop();});
+    carousel.addEventListener("mouseleave",function(){pausaHover=false;start();});
+    carousel.addEventListener("focusin",function(){pausaFoco=true;stop();});
+    carousel.addEventListener("focusout",function(e){if(!carousel.contains(e.relatedTarget)){pausaFoco=false;start();}});
+    /* Arrastar (dedo/mouse) sem roubar o clique: captura so apos o limiar. */
     var drag=null,suppressClick=false;
-    function cardW(){return cards[0]?cards[0].offsetWidth+16:340;}
     function dragStart(x,y,id){
       stop();
+      if(normalizeTimer)clearTimeout(normalizeTimer);
       drag={x0:x,y0:y,id:id,dx:0,base:-pos*cardW(),moved:false,t0:Date.now()};
-      track.classList.add("faq-no-transition");carousel.classList.add("faq-dragging");
     }
     function dragMove(x,y){
       if(!drag)return;
       var dx=x-drag.x0,dy=y-drag.y0;
-      if(!drag.moved&&Math.abs(dy)>Math.abs(dx)&&Math.abs(dy)>12){dragCancel();return;}
-      if(Math.abs(dx)>6)drag.moved=true;
-      if(!drag.moved)return;
-      var min=-maxPos()*cardW(),tx=drag.base+dx;
+      if(!drag.moved){
+        if(Math.abs(dy)>Math.abs(dx)&&Math.abs(dy)>12){dragCancel();return;}
+        if(Math.abs(dx)<=8)return;
+        drag.moved=true;
+        track.classList.add("faq-no-transition");carousel.classList.add("faq-dragging");
+        try{carousel.setPointerCapture(drag.id);}catch(err){}
+      }
+      var min=-(cards.length-1)*cardW(),tx=drag.base+dx;
       if(tx>0)tx=tx*0.35; if(tx<min)tx=min+(tx-min)*0.35;
       drag.dx=dx;track.style.transform="translateX("+tx+"px)";
     }
@@ -4661,19 +4726,19 @@ a,button{min-height:44px}
         if(dx<-40||vel<-0.35)alvo=pos+Math.max(1,Math.round(-dx/cardW()));
         else if(dx>40||vel>0.35)alvo=pos-Math.max(1,Math.round(dx/cardW()));
         go(alvo);
-      }else{go(pos);}
+      }
       restart();
     }
     function dragCancel(){
-      if(!drag)return;drag=null;
+      if(!drag)return;var moved=drag.moved;drag=null;
       track.classList.remove("faq-no-transition");carousel.classList.remove("faq-dragging");
-      go(pos);restart();
+      if(moved)aplicar(true);
+      restart();
     }
     if(window.PointerEvent){
       carousel.addEventListener("pointerdown",function(e){
         if(e.pointerType==="mouse"&&e.button!==0)return;
         dragStart(e.clientX,e.clientY,e.pointerId);
-        try{carousel.setPointerCapture(e.pointerId);}catch(err){}
       });
       carousel.addEventListener("pointermove",function(e){if(drag&&e.pointerId===drag.id)dragMove(e.clientX,e.clientY);});
       carousel.addEventListener("pointerup",function(e){if(drag&&e.pointerId===drag.id)dragEnd();});
@@ -4688,7 +4753,7 @@ a,button{min-height:44px}
       if(suppressClick){e.preventDefault();e.stopPropagation();}
     },true);
     carousel.addEventListener("dragstart",function(e){e.preventDefault();});
-    window.addEventListener("resize",buildDots);
+    window.addEventListener("resize",function(){aplicar(false);});
     buildDots();start();
   }
 })();
