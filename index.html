@@ -61,6 +61,27 @@
   .faq-card p{color:var(--ink-soft);font-size:.94rem;flex:1}
   .faq-more{color:var(--green);font-weight:700;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
 
+  /* FAQ carrossel lento + pesquisa (26/12) */
+  .faq-search{max-width:640px;margin:0 auto 1.4rem;position:relative;text-align:left}
+  .faq-search label{display:block;font-weight:700;color:var(--navy);margin-bottom:.4rem}
+  .faq-search input{width:100%;min-height:52px;padding:.8rem 1rem;border:2px solid var(--line);border-radius:14px;font:inherit;background:#fff;color:var(--ink)}
+  .faq-search input:focus{outline:3px solid var(--green-bright);outline-offset:2px;border-color:var(--green)}
+  .faq-search-help{color:var(--ink-soft);font-size:.88rem;margin-top:.4rem}
+  .faq-suggestions{position:absolute;left:0;right:0;top:calc(100% - 1.2rem);background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px rgba(6,30,69,.18);overflow:hidden;z-index:5}
+  .faq-suggestions a{display:flex;flex-direction:column;gap:.15rem;padding:.85rem 1rem;min-height:44px;color:var(--navy);text-decoration:none;border-top:1px solid var(--line)}
+  .faq-suggestions a:first-child{border-top:0}
+  .faq-suggestions a:hover,.faq-suggestions a:focus{background:var(--green-soft)}
+  .faq-suggestions small{color:var(--green);font-weight:700;text-transform:uppercase;font-size:.7rem;letter-spacing:.04em}
+  .faq-empty{margin-top:.7rem;color:var(--ink-soft)}
+  .faq-carousel{overflow:hidden}
+  .faq-track{display:flex;gap:1rem;transition:transform .8s ease;will-change:transform}
+  .faq-track .faq-card{flex:0 0 min(340px,86vw)}
+  .faq-dots{display:flex;justify-content:center;gap:.2rem;margin-top:1rem;flex-wrap:wrap}
+  .faq-dots button{width:32px;height:32px;min-width:32px;min-height:32px;padding:0;border:0;background:transparent;cursor:pointer;position:relative}
+  .faq-dots button::after{content:"";position:absolute;inset:0;margin:auto;width:9px;height:9px;border-radius:50%;background:#B9CFEA}
+  .faq-dots button.active::after{background:var(--navy)}
+  @media (prefers-reduced-motion:reduce){.faq-track{transition:none}}
+
   /* ---------- Cabeçalho ---------- */
   /* Menu e banner unidos: o fundo do cabeçalho é o céu da própria foto do
      banner (data:image/webp;base64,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, faixa superior da arte desfocada e
@@ -1408,7 +1429,7 @@ a,button{min-height:44px}
 .em-breve-oculto{display:none!important}
 </style>
 <style id="banner-clicavel">.depo-slot{display:none!important}.family-cta{position:relative}.family-cta #quote-btn::after{content:"";position:absolute;inset:0;z-index:1}.family-cta .family-wa{position:relative;z-index:2}.family-cta .quote-btn-animated{animation:pulsoCotacao 2.2s ease-in-out infinite}@media (prefers-reduced-motion:reduce){.family-cta .quote-btn-animated{animation:none}}</style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Seguro para motorista de aplicativo cobre passageiro?", "acceptedAnswer": {"@type": "Answer", "text": "Depende da seguradora e do uso declarado. Algumas aceitam o uso em aplicativo e cobrem danos a terceiros e passageiros conforme as condições contratadas; outras recusam esse uso."}}, {"@type": "Question", "name": "Plano de saúde para MEI precisa de CNPJ há quanto tempo?", "acceptedAnswer": {"@type": "Answer", "text": "As operadoras costumam exigir CNPJ ativo há alguns meses e comprovação da atividade. O prazo exato e os documentos variam por operadora e são confirmados na cotação."}}, {"@type": "Question", "name": "Plano de saúde pet tem carência?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Há prazos de carência por tipo de atendimento, e eles variam conforme o plano. Em alguns casos, o tutor consegue antecipar parte da carência pelo canal do cliente, conforme a regra do plano."}}, {"@type": "Question", "name": "Consórcio de carro contempla em quanto tempo?", "acceptedAnswer": {"@type": "Answer", "text": "Não há prazo garantido. A contemplação acontece por sorteio ou por lance, conforme o grupo e as regras do contrato. Quem precisa do carro agora deve comparar com financiamento antes de decidir."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Seguro para motorista de aplicativo cobre passageiro?", "acceptedAnswer": {"@type": "Answer", "text": "Depende da seguradora e do uso declarado. Algumas aceitam o uso em aplicativo e cobrem danos a terceiros e passageiros conforme as condições contratadas; outras recusam esse uso."}}, {"@type": "Question", "name": "Plano de saúde para MEI precisa de CNPJ há quanto tempo?", "acceptedAnswer": {"@type": "Answer", "text": "As operadoras costumam exigir CNPJ ativo há alguns meses e comprovação da atividade. O prazo exato e os documentos variam por operadora e são confirmados na cotação."}}, {"@type": "Question", "name": "Plano de saúde pet tem carência?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Há prazos de carência por tipo de atendimento, e eles variam conforme o plano. Em alguns casos, o tutor consegue antecipar parte da carência pelo canal do cliente, conforme a regra do plano."}}, {"@type": "Question", "name": "Consórcio de carro contempla em quanto tempo?", "acceptedAnswer": {"@type": "Answer", "text": "Não há prazo garantido. A contemplação acontece por sorteio ou por lance, conforme o grupo e as regras do contrato. Quem precisa do carro agora deve comparar com financiamento antes de decidir."}}, {"@type": "Question", "name": "Seguro auto para entregador de moto existe?", "acceptedAnswer": {"@type": "Answer", "text": "Há seguradoras que aceitam moto de entrega com uso declarado, geralmente com coberturas mais enxutas; avaliar roubo, terceiros e assistência antes de fechar."}}, {"@type": "Question", "name": "Seguro auto recusado pelo meu perfil, o que fazer?", "acceptedAnswer": {"@type": "Answer", "text": "Recusa em uma seguradora não é recusa em todas; perfil, uso, região e veículo mudam a análise, e há opções para perfis recusados."}}, {"@type": "Question", "name": "Plano de saúde empresarial a partir de quantas vidas?", "acceptedAnswer": {"@type": "Answer", "text": "PME geralmente começa com poucas vidas, incluindo sócios e dependentes conforme regra da operadora; MEI e empresa pequena têm caminhos diferentes."}}, {"@type": "Question", "name": "Coparticipação no plano de saúde vale a pena?", "acceptedAnswer": {"@type": "Answer", "text": "Mensalidade menor com custo por uso pode compensar para quem usa pouco; para uso frequente, comparar custo total no ano."}}, {"@type": "Question", "name": "Plano pet cobre vacina e castração?", "acceptedAnswer": {"@type": "Answer", "text": "Depende do plano contratado; vacinas, consultas, exames e procedimentos têm limites e regras próprios."}}, {"@type": "Question", "name": "Lance no consórcio garante contemplação?", "acceptedAnswer": {"@type": "Answer", "text": "Não garante; lance aumenta a chance conforme grupo, mas contemplação depende das regras e dos demais participantes."}}]}</script>
 </head>
 <body>
 
@@ -1885,37 +1906,83 @@ a,button{min-height:44px}
   </section>
 
 
-  <!-- Perguntas frequentes: cada pergunta tem página própria (prévia 25/12/2026) -->
+  <!-- Perguntas frequentes: carrossel lento + pesquisa com sugestões (26/12/2026, aprovado por Gerbson) -->
   <section class="faq" id="perguntas" aria-labelledby="faq-title">
     <div class="wrap">
       <h2 id="faq-title">Perguntas frequentes</h2>
       <p class="faq-sub">As dúvidas que mais travam a cotação, respondidas direto ao ponto pela equipe Fizemos — explicando o que cobre e o que não cobre.</p>
-      <div class="faq-grid">
-        <article class="faq-card">
+      <div class="faq-search" role="search">
+        <label for="faq-busca">Pesquisar pergunta</label>
+        <input id="faq-busca" type="search" autocomplete="off" placeholder="Digite: plano, seguro, consórcio, pet…" aria-describedby="faq-busca-ajuda" aria-controls="faq-sugestoes" aria-expanded="false">
+        <p id="faq-busca-ajuda" class="faq-search-help">Comece a digitar e toque numa sugestão para abrir a resposta.</p>
+        <div id="faq-sugestoes" class="faq-suggestions" role="listbox" aria-label="Sugestões de perguntas" hidden></div>
+        <p id="faq-sem-resultado" class="faq-empty" hidden>Nenhuma pergunta encontrada. Chama a equipe Fizemos no WhatsApp que a gente responde.</p>
+      </div>
+      <div class="faq-carousel" id="faq-carrossel">
+        <div class="faq-track" id="faq-track">
+        <article class="faq-card" data-busca="seguro auto motorista aplicativo passageiro carro seguro para motorista de aplicativo cobre passageiro?">
           <span class="faq-tag">Seguro auto</span>
           <h3><a href="seguro-motorista-aplicativo-cobre-passageiro.html">Seguro para motorista de aplicativo cobre passageiro?</a></h3>
           <p>Depende da seguradora e do uso declarado. Algumas aceitam o uso em aplicativo e cobrem danos a terceiros e passageiros conforme as condições contratadas; outras recusam esse uso.</p>
           <a class="faq-more" href="seguro-motorista-aplicativo-cobre-passageiro.html">Ler a resposta completa →</a>
         </article>
-        <article class="faq-card">
+        <article class="faq-card" data-busca="plano saude mei cnpj empresa plano de saúde para mei precisa de cnpj há quanto tempo?">
           <span class="faq-tag">Plano de saúde</span>
           <h3><a href="plano-saude-mei-cnpj-ha-quanto-tempo.html">Plano de saúde para MEI precisa de CNPJ há quanto tempo?</a></h3>
           <p>As operadoras costumam exigir CNPJ ativo há alguns meses e comprovação da atividade. O prazo exato e os documentos variam por operadora e são confirmados na cotação.</p>
           <a class="faq-more" href="plano-saude-mei-cnpj-ha-quanto-tempo.html">Ler a resposta completa →</a>
         </article>
-        <article class="faq-card">
+        <article class="faq-card" data-busca="plano saude pet carencia cachorro gato plano de saúde pet tem carência?">
           <span class="faq-tag">Saúde pet</span>
           <h3><a href="plano-saude-pet-tem-carencia.html">Plano de saúde pet tem carência?</a></h3>
           <p>Sim. Há prazos de carência por tipo de atendimento, e eles variam conforme o plano. Em alguns casos, o tutor consegue antecipar parte da carência pelo canal do cliente, conforme a regra do plano.</p>
           <a class="faq-more" href="plano-saude-pet-tem-carencia.html">Ler a resposta completa →</a>
         </article>
-        <article class="faq-card">
+        <article class="faq-card" data-busca="consorcio carro contempla lance sorteio consórcio de carro contempla em quanto tempo?">
           <span class="faq-tag">Consórcio</span>
           <h3><a href="consorcio-carro-contempla-em-quanto-tempo.html">Consórcio de carro contempla em quanto tempo?</a></h3>
           <p>Não há prazo garantido. A contemplação acontece por sorteio ou por lance, conforme o grupo e as regras do contrato. Quem precisa do carro agora deve comparar com financiamento antes de decidir.</p>
           <a class="faq-more" href="consorcio-carro-contempla-em-quanto-tempo.html">Ler a resposta completa →</a>
         </article>
+        <article class="faq-card" data-busca="seguro auto moto entregador entrega aplicativo seguro auto para entregador de moto existe?">
+          <span class="faq-tag">Seguro auto</span>
+          <h3><a href="seguro-auto-entregador-moto-existe.html">Seguro auto para entregador de moto existe?</a></h3>
+          <p>Há seguradoras que aceitam moto de entrega com uso declarado, geralmente com coberturas mais enxutas; avaliar roubo, terceiros e assistência antes de fechar.</p>
+          <a class="faq-more" href="seguro-auto-entregador-moto-existe.html">Ler a resposta completa →</a>
+        </article>
+        <article class="faq-card" data-busca="seguro auto recusado perfil negado carro seguro auto recusado pelo meu perfil, o que fazer?">
+          <span class="faq-tag">Seguro auto</span>
+          <h3><a href="seguro-auto-recusado-perfil-o-que-fazer.html">Seguro auto recusado pelo meu perfil, o que fazer?</a></h3>
+          <p>Recusa em uma seguradora não é recusa em todas; perfil, uso, região e veículo mudam a análise, e há opções para perfis recusados.</p>
+          <a class="faq-more" href="seguro-auto-recusado-perfil-o-que-fazer.html">Ler a resposta completa →</a>
+        </article>
+        <article class="faq-card" data-busca="plano saude empresarial empresa vidas pme mei plano de saúde empresarial a partir de quantas vidas?">
+          <span class="faq-tag">Plano de saúde</span>
+          <h3><a href="plano-saude-empresarial-quantas-vidas.html">Plano de saúde empresarial a partir de quantas vidas?</a></h3>
+          <p>PME geralmente começa com poucas vidas, incluindo sócios e dependentes conforme regra da operadora; MEI e empresa pequena têm caminhos diferentes.</p>
+          <a class="faq-more" href="plano-saude-empresarial-quantas-vidas.html">Ler a resposta completa →</a>
+        </article>
+        <article class="faq-card" data-busca="plano saude coparticipacao mensalidade uso coparticipação no plano de saúde vale a pena?">
+          <span class="faq-tag">Plano de saúde</span>
+          <h3><a href="coparticipacao-plano-saude-vale-a-pena.html">Coparticipação no plano de saúde vale a pena?</a></h3>
+          <p>Mensalidade menor com custo por uso pode compensar para quem usa pouco; para uso frequente, comparar custo total no ano.</p>
+          <a class="faq-more" href="coparticipacao-plano-saude-vale-a-pena.html">Ler a resposta completa →</a>
+        </article>
+        <article class="faq-card" data-busca="plano pet vacina castracao cachorro gato saude plano pet cobre vacina e castração?">
+          <span class="faq-tag">Saúde pet</span>
+          <h3><a href="plano-pet-cobre-vacina-castracao.html">Plano pet cobre vacina e castração?</a></h3>
+          <p>Depende do plano contratado; vacinas, consultas, exames e procedimentos têm limites e regras próprios.</p>
+          <a class="faq-more" href="plano-pet-cobre-vacina-castracao.html">Ler a resposta completa →</a>
+        </article>
+        <article class="faq-card" data-busca="consorcio lance garante contemplacao carro lance no consórcio garante contemplação?">
+          <span class="faq-tag">Consórcio</span>
+          <h3><a href="lance-consorcio-garante-contemplacao.html">Lance no consórcio garante contemplação?</a></h3>
+          <p>Não garante; lance aumenta a chance conforme grupo, mas contemplação depende das regras e dos demais participantes.</p>
+          <a class="faq-more" href="lance-consorcio-garante-contemplacao.html">Ler a resposta completa →</a>
+        </article>
+        </div>
       </div>
+      <div class="faq-dots" id="faq-dots" aria-label="Navegação das perguntas"></div>
     </div>
   </section>
 
@@ -4481,5 +4548,44 @@ a,button{min-height:44px}
 </script>
 <script data-goatcounter="https://fizemos.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <noscript><div style="position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:#061E45;color:#fff;padding:14px;border-radius:14px;text-align:center;font-family:sans-serif">Solicitar cotação: <a style="color:#7CFC9B;font-weight:700" href="cotacao.html">abrir formulário</a> ou <a style="color:#7CFC9B;font-weight:700" href="https://wa.me/5511913976197">falar no WhatsApp</a></div></noscript>
+
+<script>
+(function(){
+  var perguntas=[{"tag": "Seguro auto", "q": "Seguro para motorista de aplicativo cobre passageiro?", "href": "seguro-motorista-aplicativo-cobre-passageiro.html", "kw": "seguro auto motorista aplicativo passageiro carro"}, {"tag": "Plano de saúde", "q": "Plano de saúde para MEI precisa de CNPJ há quanto tempo?", "href": "plano-saude-mei-cnpj-ha-quanto-tempo.html", "kw": "plano saude mei cnpj empresa"}, {"tag": "Saúde pet", "q": "Plano de saúde pet tem carência?", "href": "plano-saude-pet-tem-carencia.html", "kw": "plano saude pet carencia cachorro gato"}, {"tag": "Consórcio", "q": "Consórcio de carro contempla em quanto tempo?", "href": "consorcio-carro-contempla-em-quanto-tempo.html", "kw": "consorcio carro contempla lance sorteio"}, {"tag": "Seguro auto", "q": "Seguro auto para entregador de moto existe?", "href": "seguro-auto-entregador-moto-existe.html", "kw": "seguro auto moto entregador entrega aplicativo"}, {"tag": "Seguro auto", "q": "Seguro auto recusado pelo meu perfil, o que fazer?", "href": "seguro-auto-recusado-perfil-o-que-fazer.html", "kw": "seguro auto recusado perfil negado carro"}, {"tag": "Plano de saúde", "q": "Plano de saúde empresarial a partir de quantas vidas?", "href": "plano-saude-empresarial-quantas-vidas.html", "kw": "plano saude empresarial empresa vidas pme mei"}, {"tag": "Plano de saúde", "q": "Coparticipação no plano de saúde vale a pena?", "href": "coparticipacao-plano-saude-vale-a-pena.html", "kw": "plano saude coparticipacao mensalidade uso"}, {"tag": "Saúde pet", "q": "Plano pet cobre vacina e castração?", "href": "plano-pet-cobre-vacina-castracao.html", "kw": "plano pet vacina castracao cachorro gato saude"}, {"tag": "Consórcio", "q": "Lance no consórcio garante contemplação?", "href": "lance-consorcio-garante-contemplacao.html", "kw": "consorcio lance garante contemplacao carro"}];
+  function norm(s){return (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");}
+  var input=document.getElementById("faq-busca"),box=document.getElementById("faq-sugestoes"),empty=document.getElementById("faq-sem-resultado");
+  if(input&&box){
+    function render(){
+      var termo=norm(input.value.trim());
+      if(!termo){box.hidden=true;box.innerHTML="";input.setAttribute("aria-expanded","false");if(empty)empty.hidden=true;return;}
+      var achadas=perguntas.filter(function(p){return norm(p.q+" "+p.tag+" "+p.kw).indexOf(termo)>-1;});
+      if(!achadas.length){box.hidden=true;box.innerHTML="";input.setAttribute("aria-expanded","false");if(empty)empty.hidden=false;return;}
+      if(empty)empty.hidden=true;
+      box.innerHTML=achadas.map(function(p){return '<a role="option" href="'+p.href+'"><small>'+p.tag+'</small><span>'+p.q+'</span></a>';}).join("");
+      box.hidden=false;input.setAttribute("aria-expanded","true");
+    }
+    input.addEventListener("input",render);
+    input.addEventListener("focus",render);
+    document.addEventListener("click",function(e){if(!e.target.closest(".faq-search")){box.hidden=true;input.setAttribute("aria-expanded","false");}});
+    input.addEventListener("keydown",function(e){if(e.key==="Escape"){box.hidden=true;input.setAttribute("aria-expanded","false");}});
+  }
+  var track=document.getElementById("faq-track"),dots=document.getElementById("faq-dots"),carousel=document.getElementById("faq-carrossel");
+  if(track&&carousel){
+    var cards=Array.prototype.slice.call(track.children),pos=0,timer=null,reduzido=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function maxPos(){var w=carousel.clientWidth,card=cards[0]?cards[0].offsetWidth+16:340;var vis=Math.max(1,Math.floor(w/card));return Math.max(0,cards.length-vis);}
+    function go(n){pos=Math.max(0,Math.min(n,maxPos()));var card=cards[0]?cards[0].offsetWidth+16:340;track.style.transform="translateX("+(-pos*card)+"px)";if(dots){Array.prototype.forEach.call(dots.children,function(d,i){d.classList.toggle("active",i===pos);d.setAttribute("aria-current",i===pos?"true":"false");});}}
+    function buildDots(){if(!dots)return;dots.innerHTML="";for(var i=0;i<=maxPos();i++){(function(i){var b=document.createElement("button");b.type="button";b.setAttribute("aria-label","Ir para pergunta "+(i+1));b.addEventListener("click",function(){go(i);restart();});dots.appendChild(b);})(i);}go(Math.min(pos,maxPos()));}
+    function next(){go(pos>=maxPos()?0:pos+1);}
+    function start(){if(reduzido||timer)return;timer=setInterval(next,4500);}
+    function stop(){if(timer){clearInterval(timer);timer=null;}}
+    function restart(){stop();start();}
+    carousel.addEventListener("mouseenter",stop);carousel.addEventListener("mouseleave",start);
+    carousel.addEventListener("touchstart",stop,{passive:true});carousel.addEventListener("touchend",restart,{passive:true});
+    carousel.addEventListener("focusin",stop);carousel.addEventListener("focusout",start);
+    window.addEventListener("resize",buildDots);
+    buildDots();start();
+  }
+})();
+</script>
 </body>
 </html>
