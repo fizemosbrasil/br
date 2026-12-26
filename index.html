@@ -3896,10 +3896,19 @@ a,button{min-height:44px}
       var found = [];
       document.querySelectorAll('a, button').forEach(function (el) {
         if (el.closest && el.closest('#chat-fab, #chat-panel')) return;
-        var label = (el.textContent || '').replace(/\s+/g, ' ').trim()
+        // aviaozinho-rodape-26-12: o botão do banner inferior é uma
+        // camada transparente sobre a arte, sem texto visível — o nome
+        // dele está no aria-label. Sem ler o aria-label (e o title),
+        // ele nunca entrava na lista de alvos e o aviãozinho não saía.
+        var label = ((el.textContent || '') + ' ' +
+          (el.getAttribute('aria-label') || '') + ' ' +
+          (el.getAttribute('title') || ''))
+          .replace(/\s+/g, ' ').trim()
           .toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
         if (label.indexOf('solicitar cotacao') !== -1 ||
-            label.indexOf('simule agora') !== -1) found.push(el);
+            label.indexOf('simule agora') !== -1 ||
+            (el.classList && el.classList.contains('banner-cta-arte')))
+          found.push(el);
       });
       return found;
     }
