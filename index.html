@@ -1463,6 +1463,44 @@ a,button{min-height:44px}
 
 @media (prefers-reduced-motion:reduce){.banner-cta-arte{animation:none}}
 </style>
+
+<style>
+/* cabecalho-checklist-fotos-28-12: cabecalho unificado moderno (faixa azul
+   + capsula clara de vidro), tarja do checklist abaixo do banner e fotos
+   dos quadradinhos inteiras, sem cortar rostos. */
+header{margin-bottom:0!important;background:linear-gradient(100deg,#0B5ED7 0%,#0A3D91 55%,#06265C 100%);
+  padding:.55rem clamp(.6rem,2vw,1.4rem);box-shadow:0 10px 28px rgba(6,32,74,.22)}
+header::before{display:none!important}
+header.scrolled{box-shadow:0 12px 30px rgba(6,32,74,.3)}
+header .nav{max-width:1440px;margin-inline:auto;background:rgba(235,246,255,.88);
+  -webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);
+  border:1px solid rgba(255,255,255,.75);border-radius:999px;
+  padding:.35rem .6rem .35rem 1.1rem!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 8px 22px rgba(6,32,74,.16)}
+header .brand img{height:52px!important}
+header .menu a:first-child{box-shadow:inset 0 -3px 0 #0E7BD6}
+header .nav .btn{border-radius:999px}
+@media (max-width:900px){
+  header{padding:.45rem .5rem}
+  header .nav{padding:.3rem .45rem .3rem .8rem!important}
+  header .brand img{height:42px!important}
+  header .menu{top:calc(100% + .55rem);left:.2rem;right:.2rem;border-radius:20px;
+    background:rgba(244,250,255,.98);box-shadow:0 22px 40px rgba(6,30,69,.22)}
+  header .menu a:first-child{box-shadow:none}
+}
+.checklist-tarja{max-width:1180px;margin:1.1rem auto .2rem;padding:1.05rem 1.3rem;
+  display:flex;align-items:center;justify-content:space-between;gap:1.2rem;flex-wrap:wrap;
+  border-radius:20px;color:#fff;background:linear-gradient(120deg,#0A2A5E,#0E6B32);
+  box-shadow:0 14px 32px rgba(10,42,94,.2)}
+.checklist-tarja h2{margin:0;font-size:clamp(1.15rem,2.6vw,1.55rem);line-height:1.2}
+.checklist-tarja p{margin:.3rem 0 0;opacity:.93}
+.checklist-tarja-botoes{display:flex;gap:.6rem;flex-wrap:wrap}
+.checklist-tarja-botoes a{background:#fff;color:#0A2A5E;font-weight:800;text-decoration:none;
+  border-radius:999px;padding:.7rem 1.25rem;box-shadow:0 6px 16px rgba(0,0,0,.18)}
+.checklist-tarja-botoes a:hover{transform:translateY(-1px)}
+/* Fotos dos quadradinhos inteiras: a foto e 800x500 (8/5); a faixa baixa
+   antiga cortava os rostos. Agora o quadradinho mostra a foto toda. */
+.service-photo{height:auto!important;aspect-ratio:8/5;object-fit:cover;object-position:center}
+</style>
 </head>
 <body>
 
@@ -1543,15 +1581,15 @@ a,button{min-height:44px}
     <!-- Transição banner → cards: "Soluções completas..." e o botão
          Solicitar Cotação logo abaixo do banner, fora da arte, sem
          cobrir nada. O botão abre o formulário do Zefo. -->
-    <h1 class="banner-frase-abaixo">Planos de saúde para você, <span class="bf-verde">sua família e sua empresa!</span></h1>
-    <div class="hero-transition">
-      <p class="hero-solucoes">Soluções completas para todas as fases <span class="vida">da sua vida.</span>
-        <svg viewBox="0 0 320 14" preserveAspectRatio="none" aria-hidden="true"><path d="M4 10 C 110 1, 250 2, 316 6" fill="none" stroke="#0E7BD6" stroke-width="5" stroke-linecap="round"/></svg>
-      </p>
-      <a class="btn btn-green banner-cta" href="cotacao.html" data-open-quote>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>
-        Solicitar Cotação <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </a>
+    <!-- cabecalho-checklist-fotos-28-12: tarja do checklist abaixo do banner -->
+    <div class="checklist-tarja">
+      <div>
+        <h2>Preencha o checklist de acordo com o que você precisa</h2>
+        <p>Uma pergunta por vez, rapidinho, e envie para a gente cotar para você.</p>
+      </div>
+      <div class="checklist-tarja-botoes">
+        <a href="checklist-auto.html" aria-label="Seguro auto — preencher o checklist para cotação">Seguro auto →</a>
+      </div>
     </div>
   </div>
 
@@ -1593,11 +1631,6 @@ a,button{min-height:44px}
           <span class="go" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
       </div>
-      <!-- checklist-auto-site-28-12: entrada do seguro auto -->
-      <a href="checklist-auto.html" aria-label="Seguro auto — preencher o checklist para cotação" style="display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:1rem;padding:1rem 1.2rem;border-radius:16px;background:linear-gradient(120deg,#0A2A5E,#0E6B32);color:#fff;text-decoration:none;box-shadow:0 10px 24px rgba(10,42,94,.18)">
-        <span><strong style="display:block;font-size:1.05rem">Seguro auto?</strong><span style="opacity:.92">Preencha o checklist, uma pergunta por vez, e envie para a gente cotar.</span></span>
-        <span aria-hidden="true" style="flex:0 0 auto;background:#fff;color:#0A2A5E;font-weight:800;border-radius:999px;padding:.55rem 1rem">Preencher →</span>
-      </a>
     </div>
   </section>
 
