@@ -1548,83 +1548,141 @@ header.scrolled{box-shadow:0 12px 30px rgba(6,32,74,.3)!important}
 </style>
 
 <style>
-/* tarja-checklist-animada-29-12: nova tarja do exemplo do Gerbson,
-   reconstruida em HTML/CSS/SVG vetorial (sem esticar a imagem raster,
-   para nao despixelar). Carro azul vem da esquerda, bate de frente no
-   branco, estrela de impacto, leve recuo, pausa e o ciclo recomeca
-   com fade, sem salto. Sutil, fluido, azul-marinho e verde. */
-.tarja-checklist-animada-29-12{display:grid!important;flex-wrap:nowrap;
-  grid-template-columns:minmax(300px,1.12fr) minmax(330px,1fr) auto;
-  align-items:center;gap:.6rem 1.1rem;overflow:hidden;
-  padding-top:.55rem;padding-bottom:.55rem;
-  background:
-    radial-gradient(42% 150% at 82% 0%,rgba(94,234,172,.28) 0%,rgba(94,234,172,0) 62%),
-    linear-gradient(100deg,#06265C 0%,#0A2A5E 36%,#0D5C63 68%,#15965F 100%)!important}
-.tarja-checklist-animada-29-12 .tarja-texto{border-left:4px solid #57B6E8;
-  padding-left:1rem;border-radius:2px;min-width:0}
-.tarja-checklist-animada-29-12 h2{font-size:clamp(1.2rem,2.5vw,1.72rem);letter-spacing:-.01em}
-.tarja-checklist-animada-29-12 h2 span{color:#5EC8F2}
-.tarja-checklist-animada-29-12 p{font-size:clamp(.92rem,1.5vw,1.05rem)}
-.tarja-cena{min-width:0;line-height:0}
-.tarja-cena svg{width:100%;height:auto;max-height:158px;display:block}
-.tarja-checklist-animada-29-12 .checklist-tarja-botoes{flex-wrap:nowrap}
-.tarja-checklist-animada-29-12 .checklist-tarja-botoes a{white-space:nowrap;
-  transition:transform .25s ease,box-shadow .25s ease}
-.carro-azul{--corpo:#1B8FE0;--brilho:rgba(255,255,255,.30);--vidro:#12314F;
-  transform:translate(82px,52px) scale(.96);
-  animation:tarja-azul 6.5s ease-in-out infinite;will-change:transform,opacity}
-.carro-branco{--corpo:#F4F7FA;--brilho:rgba(10,42,94,.10);--vidro:#1D3A57;
-  transform:translate(-78px,52px) scale(.96);
-  animation:tarja-branco 6.5s ease-in-out infinite;will-change:transform,opacity}
-.carro-fundo{--corpo:#CFE8DD;--brilho:rgba(255,255,255,.25);--vidro:#2C5A54}
-.carro-corpo{fill:var(--corpo)}
-.carro-brilho{fill:var(--brilho)}
-.carro-vidro{fill:var(--vidro)}
-.carro-azul .roda{transform-box:fill-box;transform-origin:center;
-  animation:tarja-roda 6.5s ease-in-out infinite}
-.linhas-velocidade{opacity:0;animation:tarja-linhas 6.5s ease-in-out infinite}
-.impacto{transform-box:fill-box;transform-origin:center;opacity:1;
-  animation:tarja-impacto 6.5s ease-in-out infinite;will-change:transform,opacity}
+/* tarja-guincho-aprovada-29-12: tarja aprovada pelo Gerbson
+   ("ficou top, aplique!") substituindo a tarja animada anterior.
+   Placa so "Seguro auto" na fachada, guincho menor passando pela
+   frente da arvore/parede e entrando na garagem com os dois carros,
+   frase unica sem subtitulo, rua continua, ciclo de 18s. */
+/* ===== Tarja esboço 29-12 v6, correcoes do Gerbson:
+   placa so com o nome "Seguro auto" na fachada (sem carrinho),
+   guincho menor como o da referencia e passando PELA FRENTE da
+   arvorezinha e da parede para entrar na garagem.
+   Camadas: interior (z2) < carrinho de fundo (z3) < fachada com
+   arvores (z4) < cena carros/guincho (z5, recortada na borda
+   direita da abertura da garagem) < porta (z6) < link (z7).
+   Na rua o guincho esta na frente de tudo; so some ao atravessar
+   a abertura para dentro da garagem. Ciclo de 18s, vetorial. ===== */
+.tarja-v5{position:relative;overflow:hidden;border-radius:14px;color:#fff;
+  container-type:inline-size;height:150px;
+  --car-w:8.6cqw;--blue-left:37%;--white-left:45.6%;--car-bottom:18px;
+  --blue-in:-46cqw;--white-in:55cqw;--exit-x:60cqw;--lift:-27px;
+  --tow-left:35.8%;--tow-w:25cqw;--tow-in:-64cqw;--tow-bottom:14px;
+  --impact-left:45.6%;--impact-bottom:46px;
+  --predio-w:20cqw;--predio-right:16px;--predio-bottom:6px;
+  background:linear-gradient(100deg,#06265C 0%,#0A2A5E 34%,#0D5C63 66%,#15965F 100%)}
+.tarja-v5 .ceu{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.tarja-v5 .rua{position:absolute;left:0;right:0;bottom:0;height:34px;z-index:1;
+  background:linear-gradient(180deg,rgba(10,42,94,.16),rgba(5,28,58,.60));
+  border-top:2px solid rgba(190,230,255,.28)}
+.tarja-v5 .rua::after{content:"";position:absolute;left:0;right:0;bottom:11px;height:5px;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.85) 0 42px,transparent 42px 70px)}
+.tarja-v5 .tarja-texto{position:absolute;left:28px;top:44px;transform:translateY(-50%);z-index:8;
+  border-left:4px solid #57B6E8;padding-left:.9rem;color:#fff;text-decoration:none}
+.tarja-v5 h2{margin:0;font-size:clamp(14px,1.5cqw,20px);letter-spacing:-.01em;line-height:1.16;white-space:nowrap}
+.tarja-v5 h2 span{color:#5EC8F2}
+.tarja-v5 .predio{position:absolute;right:var(--predio-right);bottom:var(--predio-bottom);
+  width:var(--predio-w);line-height:0;pointer-events:none}
+.tarja-v5 .predio svg{width:100%;height:auto;display:block;overflow:visible}
+.tarja-v5 .predio-fundo{z-index:2}
+.tarja-v5 .predio-frente{z-index:4}
+.tarja-v5 .porta-garagem{position:absolute;z-index:6;pointer-events:none;
+  right:calc(var(--predio-right) + var(--predio-w)*.2615);
+  bottom:calc(var(--predio-bottom) + var(--predio-w)*.0308);
+  width:calc(var(--predio-w)*.6077);height:calc(var(--predio-w)*.3077);
+  border-radius:3px;transform-origin:center top;
+  background:repeating-linear-gradient(180deg,#A9C2D4 0 9px,#7FA6BE 9px 11px);
+  box-shadow:inset 0 0 0 2px rgba(10,42,94,.35);
+  animation:tarja-porta 18s ease-in-out infinite}
+.tarja-v5 .porta-garagem::after{content:"";position:absolute;left:50%;bottom:8%;width:13%;height:5px;
+  transform:translateX(-50%);border-radius:2.5px;background:#0A2A5E}
+.tarja-v5 .estabelecimento{position:absolute;right:var(--predio-right);bottom:var(--predio-bottom);
+  width:var(--predio-w);height:calc(var(--predio-w)*.5769);z-index:7;text-decoration:none;
+  transition:filter .25s ease}
+.tarja-v5 .estabelecimento:hover,.tarja-v5 .estabelecimento:focus-visible{filter:brightness(1.1);background:rgba(255,255,255,.08);border-radius:8px}
+.tarja-v5 .cena{position:absolute;inset:0;z-index:5;clip-path:inset(0 calc(var(--predio-right) + var(--predio-w)*.2615) 0 0)}
+.tarja-v5 .carro{position:absolute;bottom:var(--car-bottom);width:var(--car-w);line-height:0;will-change:transform,opacity}
+.tarja-v5 .carro svg:not(.linhas){width:100%;height:auto;display:block}
+.carro-azul{left:var(--blue-left);z-index:3;animation:tarja-azul 18s linear infinite}
+.carro-branco{left:var(--white-left);z-index:3;animation:tarja-branco 18s linear infinite}
+.tarja-v5 .carro-fundo{left:0;bottom:32px;width:6.5cqw;opacity:.38;z-index:3;animation:tarja-fundo 11s linear infinite}
+.carro-fundo .roda{transform-box:fill-box;transform-origin:center;animation:tarja-roda-fundo 1.1s linear infinite}
+.carro-azul .roda{transform-box:fill-box;transform-origin:center;animation:tarja-roda-azul 18s ease-in-out infinite}
+.carro-branco .roda{transform-box:fill-box;transform-origin:center;animation:tarja-roda-branco 18s ease-in-out infinite}
+.linhas{position:absolute;top:38%;opacity:0;pointer-events:none}
+.linhas-azul{left:-34px;animation:tarja-linhas 18s ease-in-out infinite}
+.linhas-branco{right:-34px;animation:tarja-linhas 18s ease-in-out infinite}
+.impacto{position:absolute;left:var(--impact-left);bottom:var(--impact-bottom);width:44px;z-index:4;
+  transform:translateX(-50%);opacity:0;animation:tarja-impacto 18s ease-in-out infinite;pointer-events:none}
+.tarja-v5 .guincho{position:absolute;left:var(--tow-left);bottom:var(--tow-bottom);width:var(--tow-w);
+  z-index:2;line-height:0;will-change:transform,opacity;animation:tarja-guincho 18s linear infinite}
+.tarja-v5 .guincho svg{width:100%;height:auto;display:block}
+.guincho .roda-guincho{transform-box:fill-box;transform-origin:center;animation:tarja-roda-guincho 18s ease-in-out infinite}
+.giroflex{animation:tarja-giroflex .9s ease-in-out infinite alternate}
+
 @keyframes tarja-azul{
-  0%{transform:translate(-128px,52px) scale(.96);opacity:0}
-  6%{opacity:1}
-  30%{transform:translate(82px,52px) scale(.96);opacity:1}
-  36%{transform:translate(73px,52px) scale(.96) rotate(-.7deg)}
-  44%,80%{transform:translate(77px,52px) scale(.96);opacity:1}
-  90%,100%{transform:translate(77px,52px) scale(.96);opacity:0}}
+  0%,6%{transform:translate(var(--blue-in),0);opacity:1}
+  20%{transform:translate(.5cqw,0);opacity:1}
+  23%,50%{transform:translate(0,0);opacity:1}
+  57%,60%{transform:translate(0,var(--lift));opacity:1}
+  78%,82%{transform:translate(var(--exit-x),var(--lift));opacity:1}
+  86%{transform:translate(var(--exit-x),var(--lift));opacity:0}
+  90%{transform:translate(var(--blue-in),0);opacity:0}
+  94%,100%{transform:translate(var(--blue-in),0);opacity:1}}
 @keyframes tarja-branco{
-  0%,30%{transform:translate(-78px,52px) scale(.96);opacity:1}
-  36%{transform:translate(-67px,52px) scale(.96) rotate(.7deg);opacity:1}
-  44%,80%{transform:translate(-72px,52px) scale(.96);opacity:1}
-  90%,100%{transform:translate(-72px,52px) scale(.96);opacity:0}}
-@keyframes tarja-roda{
-  0%{transform:rotate(0deg)}30%{transform:rotate(560deg)}
-  36%{transform:rotate(535deg)}44%,100%{transform:rotate(545deg)}}
-@keyframes tarja-linhas{
-  0%,5%{opacity:0}
-  14%,27%{opacity:.9}
-  32%,100%{opacity:0}}
+  0%,6%{transform:translate(var(--white-in),0);opacity:1}
+  20%{transform:translate(-.5cqw,0);opacity:1}
+  23%,50%{transform:translate(0,0);opacity:1}
+  57%,60%{transform:translate(0,var(--lift));opacity:1}
+  78%,82%{transform:translate(var(--exit-x),var(--lift));opacity:1}
+  86%{transform:translate(var(--exit-x),var(--lift));opacity:0}
+  90%{transform:translate(var(--white-in),0);opacity:0}
+  94%,100%{transform:translate(var(--white-in),0);opacity:1}}
+@keyframes tarja-guincho{
+  0%,36%{transform:translate(var(--tow-in),0);opacity:1}
+  50%,60%{transform:translate(0,0);opacity:1}
+  78%,82%{transform:translate(var(--exit-x),0);opacity:1}
+  86%{transform:translate(var(--exit-x),0);opacity:0}
+  90%{transform:translate(var(--tow-in),0);opacity:0}
+  94%,100%{transform:translate(var(--tow-in),0);opacity:1}}
+@keyframes tarja-porta{
+  0%,54%{transform:scaleY(1)}
+  60%,78%{transform:scaleY(.08)}
+  84%,100%{transform:scaleY(1)}}
+@keyframes tarja-roda-azul{0%,6%{transform:rotate(0)}20%{transform:rotate(620deg)}23%,100%{transform:rotate(600deg)}}
+@keyframes tarja-roda-branco{0%,6%{transform:rotate(0)}20%{transform:rotate(620deg)}23%,100%{transform:rotate(600deg)}}
+@keyframes tarja-roda-guincho{
+  0%,36%{transform:rotate(0)}50%,60%{transform:rotate(900deg)}
+  78%,100%{transform:rotate(2100deg)}}
+@keyframes tarja-fundo{0%{transform:translate(-14cqw,0)}100%{transform:translate(104cqw,0)}}
+@keyframes tarja-roda-fundo{to{transform:rotate(360deg)}}
+@keyframes tarja-giroflex{from{opacity:.35}to{opacity:1}}
+@keyframes tarja-linhas{0%,9%{opacity:0}13%,18%{opacity:.9}21%,100%{opacity:0}}
 @keyframes tarja-impacto{
-  0%,29%{opacity:0;transform:scale(.3) rotate(-14deg)}
-  33%{opacity:1;transform:scale(1.18) rotate(4deg)}
-  40%{opacity:1;transform:scale(1) rotate(0deg)}
-  62%{opacity:1;transform:scale(1.04)}
-  80%,100%{opacity:0;transform:scale(.92)}}
-@media (max-width:1024px){
-  .tarja-checklist-animada-29-12{grid-template-columns:minmax(250px,1fr) minmax(280px,1fr) auto}
-}
+  0%,19%{opacity:0;transform:translateX(-50%) scale(.3) rotate(-14deg)}
+  22%{opacity:1;transform:translateX(-50%) scale(1.15) rotate(4deg)}
+  26%,34%{opacity:1;transform:translateX(-50%) scale(1) rotate(0)}
+  42%,100%{opacity:0;transform:translateX(-50%) scale(.92)}}
+
 @media (max-width:760px){
-  .tarja-checklist-animada-29-12{grid-template-columns:minmax(0,1fr) auto;
-    gap:.35rem .7rem;padding:.95rem 1rem 1rem}
-  .tarja-checklist-animada-29-12 .tarja-texto{grid-column:1/-1;padding-left:.8rem}
-  .tarja-checklist-animada-29-12 h2{font-size:1.22rem}
-  .tarja-cena svg{max-height:104px}
-  .tarja-checklist-animada-29-12 .checklist-tarja-botoes a{padding:.62rem .95rem;font-size:.94rem}
+  .tarja-v5{height:190px;--car-w:15cqw;--blue-left:16%;--white-left:31%;--car-bottom:14px;
+    --blue-in:-32cqw;--white-in:70cqw;--exit-x:76cqw;--lift:-11px;
+    --tow-left:14.3%;--tow-w:42cqw;--tow-in:-58cqw;--tow-bottom:10px;
+    --impact-left:31%;--impact-bottom:36px;
+    --predio-w:36cqw;--predio-right:8px;--predio-bottom:4px}
+  .tarja-v5 .tarja-texto{left:16px;top:24px;padding-left:.7rem}
+  .tarja-v5 h2{font-size:clamp(11.5px,3.3cqw,14px)}
+  .tarja-v5 .carro-fundo{width:13cqw;bottom:30px}
+  .impacto{width:28px}
 }
 @media (prefers-reduced-motion:reduce){
-  .carro-azul,.carro-branco,.carro-azul .roda,.linhas-velocidade,.impacto{animation:none}
-  .linhas-velocidade{opacity:0}
+  .carro-azul,.carro-branco,.carro-fundo,.carro-fundo .roda,.carro-azul .roda,
+  .carro-branco .roda,.linhas,.impacto,.guincho,.guincho .roda-guincho,
+  .giroflex,.porta-garagem{animation:none}
+  .linhas,.impacto,.guincho{opacity:0}
+  .porta-garagem{transform:scaleY(.08)}
 }
+.tarja-v5-wrap{background:linear-gradient(100deg,#06265C 0%,#0A2A5E 34%,#0D5C63 66%,#15965F 100%)}
+.tarja-v5-wrap .tarja-v5{max-width:1280px;margin:0 auto;border-radius:0;background:transparent}
 </style>
 </head>
 <body>
@@ -1707,117 +1765,146 @@ header.scrolled{box-shadow:0 12px 30px rgba(6,32,74,.3)!important}
          Solicitar Cotação logo abaixo do banner, fora da arte, sem
          cobrir nada. O botão abre o formulário do Zefo. -->
     <!-- cabecalho-checklist-fotos-28-12: tarja do checklist abaixo do banner -->
-    <div class="checklist-tarja tarja-checklist-animada-29-12">
-      <div class="tarja-texto">
-        <h2>Preencha o <span>checklist</span> de acordo com o que você precisa</h2>
-        <p>Uma pergunta por vez, rapidinho, e envie para a gente cotar para você.</p>
+    <div class="tarja-v5-wrap">
+  <div class="tarja-v5">
+      <svg class="ceu" viewBox="0 0 1200 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+        <path d="M0 34 Q300 -14 620 26 Q920 62 1200 6 L1200 0 L0 0 Z" fill="rgba(94,234,172,.16)"/>
+        <path d="M620 0 Q900 44 1200 0 L1200 74 Q980 30 800 52 Q680 66 620 44 Z" fill="rgba(31,164,99,.30)"/>
+        <path d="M0 62 Q260 22 520 54 Q760 82 1200 40 L1200 150 L0 150 Z" fill="rgba(27,143,224,.13)"/>
+        <g fill="rgba(255,255,255,.75)">
+          <ellipse cx="806" cy="42" rx="30" ry="9"/><ellipse cx="830" cy="36" rx="20" ry="8"/>
+          <ellipse cx="1010" cy="58" rx="24" ry="7"/><ellipse cx="1030" cy="53" rx="15" ry="6"/>
+        </g>
+        <g fill="rgba(6,32,74,.34)">
+          <rect x="470" y="66" width="40" height="84"/><rect x="522" y="48" width="30" height="102"/>
+          <rect x="564" y="74" width="46" height="76"/><rect x="634" y="40" width="28" height="110"/>
+          <rect x="674" y="64" width="42" height="86"/><rect x="742" y="54" width="32" height="96"/>
+          <rect x="786" y="70" width="44" height="80"/><rect x="852" y="44" width="28" height="106"/>
+          <rect x="892" y="66" width="38" height="84"/>
+        </g>
+        <g fill="rgba(190,230,255,.5)">
+          <rect x="530" y="60" width="6" height="7"/><rect x="530" y="78" width="6" height="7"/>
+          <rect x="642" y="54" width="6" height="7"/><rect x="642" y="72" width="6" height="7"/>
+          <rect x="860" y="58" width="6" height="7"/><rect x="860" y="76" width="6" height="7"/>
+        </g>
+        <g fill="rgba(9,80,52,.55)">
+          <circle cx="452" cy="104" r="17"/><rect x="449" y="114" width="6" height="36"/>
+          <circle cx="716" cy="110" r="13"/><rect x="713" y="118" width="5" height="32"/>
+        </g>
+      </svg>
+      <div class="rua" aria-hidden="true"></div>
+      <a class="tarja-texto" href="checklist-auto.html" aria-label="Preencher o checklist para cotação">
+        <h2>Preencha o <span>checklist</span>&nbsp;de acordo com o que você precisa</h2>
+      </a>
+      <div class="predio predio-fundo" aria-hidden="true"><svg viewBox="0 0 260 150" focusable="false">
+        <defs><linearGradient id="interior" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#E8F0F6"/><stop offset="1" stop-color="#B9C9D6"/>
+        </linearGradient></defs>
+        <rect x="14" y="34" width="232" height="108" rx="6" fill="#F7FAFC"/>
+        <rect x="34" y="62" width="158" height="80" fill="url(#interior)"/>
+        <rect x="34" y="126" width="158" height="16" fill="#8FA6B8"/>
+        <rect x="70" y="67" width="86" height="5" rx="2.5" fill="#FFFFFF"/>
+        <rect x="150" y="86" width="30" height="56" rx="2" fill="#A9BCCB"/>
+        <circle cx="174" cy="114" r="2.4" fill="#33506E"/>
+        <g stroke="#7C93A8" stroke-width="3"><path d="M42 94 H78 M42 108 H78"/></g>
+        <g fill="#5B7A93"><rect x="46" y="84" width="8" height="10"/><rect x="58" y="86" width="7" height="8"/>
+        <rect x="48" y="98" width="9" height="10"/><rect x="62" y="100" width="7" height="8"/></g>
+        <rect x="96" y="92" width="34" height="6" rx="2" fill="#7C93A8"/>
+        <rect x="100" y="98" width="5" height="28" fill="#7C93A8"/><rect x="121" y="98" width="5" height="28" fill="#7C93A8"/>
+        <path d="M104 92 l6 -9 M116 92 l-4 -8" stroke="#5B7A93" stroke-width="3" stroke-linecap="round"/>
+      </svg></div>
+      <div class="carro carro-fundo" aria-hidden="true"><svg viewBox="0 0 200 84" aria-hidden="true" focusable="false">
+            <ellipse cx="100" cy="80" rx="90" ry="6" fill="rgba(3,20,45,.35)"/>
+            <path d="M7 60 L9 45 Q11 35 25 32 L47 28 Q59 12 83 9 L117 9 Q140 10 154 26 L176 32 Q192 36 194 47 L194 60 Q194 65 188 65 L173 65 A21 21 0 0 0 131 65 L73 65 A21 21 0 0 0 31 65 L13 65 Q7 65 7 60 Z" fill="#CFE8DD"/>
+            <path d="M14 42 Q60 32 120 32 L182 42 Q120 38 60 40 Q30 41 14 42 Z" fill="rgba(255,255,255,.25)"/>
+            <path d="M58 27 Q68 15 84 14 L96 14 L96 27 Z" fill="#2C5A54"/>
+            <path d="M102 14 L116 14 Q132 15 144 27 L102 27 Z" fill="#2C5A54"/>
+            <path d="M64 25 Q72 17 82 16" stroke="rgba(255,255,255,.55)" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+            <path d="M99 29 L99 61 M146 30 Q152 44 150 61 M52 29 Q46 44 48 61" stroke="rgba(6,32,74,.22)" stroke-width="2" fill="none"/>
+            <rect x="106" y="36" width="15" height="4" rx="2" fill="rgba(6,32,74,.35)"/>
+            <rect x="60" y="36" width="15" height="4" rx="2" fill="rgba(6,32,74,.35)"/>
+            <path d="M180 40 Q192 42 193 48 Q186 51 178 49 Z" fill="#FFF3C4"/>
+            <path d="M9 42 Q15 40 18 43 Q15 48 9 48 Z" fill="#E5484D"/>
+            <g class="roda"><circle cx="52" cy="65" r="15" fill="#141E2B"/><circle cx="52" cy="65" r="8" fill="#D9E2EC"/><path d="M52 58 L52 72 M45 65 L59 65 M47 60 L57 70 M57 60 L47 70" stroke="#7C8DA6" stroke-width="2.2"/></g>
+            <g class="roda"><circle cx="152" cy="65" r="15" fill="#141E2B"/><circle cx="152" cy="65" r="8" fill="#D9E2EC"/><path d="M152 58 L152 72 M145 65 L159 65 M147 60 L157 70 M157 60 L147 70" stroke="#7C8DA6" stroke-width="2.2"/></g></svg></div>
+      <div class="cena" aria-hidden="true">
+      <div class="guincho"><svg viewBox="0 0 380 100" aria-hidden="true" focusable="false">
+            <ellipse cx="190" cy="96" rx="182" ry="4" fill="rgba(3,20,45,.35)"/>
+            <rect x="6" y="62" width="280" height="7" rx="2" fill="#8FA6BC"/>
+            <rect x="6" y="62" width="280" height="2.6" fill="#C7D5E4"/>
+            <path d="M14 69 L278 69 L270 78 L24 78 Z" fill="#33506E"/>
+            <rect x="282" y="34" width="9" height="30" rx="2" fill="#33506E"/>
+            <path d="M296 78 L298 42 Q299 32 310 31 L332 30 Q350 30 360 42 L370 54 Q375 60 375 66 L375 78 Z" fill="#F4F7FA" stroke="rgba(10,42,94,.20)" stroke-width="1.5"/>
+            <path d="M306 42 Q307 36 314 36 L330 35 Q342 35 349 44 L354 50 L306 50 Z" fill="#1D3A57"/>
+            <path d="M296 60 L375 60 L375 66 L296 66 Z" fill="#0A2A5E"/>
+            <text x="146" y="76" text-anchor="middle" font-size="9" font-weight="800" fill="#FFFFFF" opacity=".95" letter-spacing="2.5">GUINCHO</text>
+            <rect class="giroflex" x="322" y="22" width="18" height="8" rx="4" fill="#F59E0B"/>
+            <path d="M367 54 Q375 56 375 62 L367 62 Z" fill="#FFF3C4"/>
+            <g class="roda-guincho"><circle cx="58" cy="82" r="15" fill="#141E2B"/><circle cx="58" cy="82" r="8" fill="#D9E2EC"/><path d="M58 75 L58 89 M51 82 L65 82 M53 77 L63 87 M63 77 L53 87" stroke="#7C8DA6" stroke-width="2"/></g>
+            <g class="roda-guincho"><circle cx="238" cy="82" r="15" fill="#141E2B"/><circle cx="238" cy="82" r="8" fill="#D9E2EC"/><path d="M238 75 L238 89 M231 82 L245 82 M233 77 L243 87 M243 77 L233 87" stroke="#7C8DA6" stroke-width="2"/></g>
+            <g class="roda-guincho"><circle cx="338" cy="82" r="15" fill="#141E2B"/><circle cx="338" cy="82" r="8" fill="#D9E2EC"/><path d="M338 75 L338 89 M331 82 L345 82 M333 77 L343 87 M343 77 L333 87" stroke="#7C8DA6" stroke-width="2"/></g>
+          </svg></div>
+      <div class="carro carro-azul">
+        <svg class="linhas linhas-azul" width="30" height="34" viewBox="0 0 30 34"><g stroke="rgba(255,255,255,.85)" stroke-width="3.2" stroke-linecap="round"><path d="M2 6 L26 6"/><path d="M0 17 L24 17"/><path d="M4 28 L28 28"/></g></svg>
+        <svg viewBox="0 0 200 84" aria-hidden="true" focusable="false">
+            <ellipse cx="100" cy="80" rx="90" ry="6" fill="rgba(3,20,45,.35)"/>
+            <path d="M7 60 L9 45 Q11 35 25 32 L47 28 Q59 12 83 9 L117 9 Q140 10 154 26 L176 32 Q192 36 194 47 L194 60 Q194 65 188 65 L173 65 A21 21 0 0 0 131 65 L73 65 A21 21 0 0 0 31 65 L13 65 Q7 65 7 60 Z" fill="#1B8FE0"/>
+            <path d="M14 42 Q60 32 120 32 L182 42 Q120 38 60 40 Q30 41 14 42 Z" fill="rgba(255,255,255,.30)"/>
+            <path d="M58 27 Q68 15 84 14 L96 14 L96 27 Z" fill="#12314F"/>
+            <path d="M102 14 L116 14 Q132 15 144 27 L102 27 Z" fill="#12314F"/>
+            <path d="M64 25 Q72 17 82 16" stroke="rgba(255,255,255,.55)" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+            <path d="M99 29 L99 61 M146 30 Q152 44 150 61 M52 29 Q46 44 48 61" stroke="rgba(6,32,74,.22)" stroke-width="2" fill="none"/>
+            <rect x="106" y="36" width="15" height="4" rx="2" fill="rgba(6,32,74,.35)"/>
+            <rect x="60" y="36" width="15" height="4" rx="2" fill="rgba(6,32,74,.35)"/>
+            <path d="M180 40 Q192 42 193 48 Q186 51 178 49 Z" fill="#FFF3C4"/>
+            <path d="M9 42 Q15 40 18 43 Q15 48 9 48 Z" fill="#E5484D"/>
+            <g class="roda"><circle cx="52" cy="65" r="15" fill="#141E2B"/><circle cx="52" cy="65" r="8" fill="#D9E2EC"/><path d="M52 58 L52 72 M45 65 L59 65 M47 60 L57 70 M57 60 L47 70" stroke="#7C8DA6" stroke-width="2.2"/></g>
+            <g class="roda"><circle cx="152" cy="65" r="15" fill="#141E2B"/><circle cx="152" cy="65" r="8" fill="#D9E2EC"/><path d="M152 58 L152 72 M145 65 L159 65 M147 60 L157 70 M157 60 L147 70" stroke="#7C8DA6" stroke-width="2.2"/></g></svg>
       </div>
-      <div class="tarja-cena" aria-hidden="true">
-        <svg viewBox="0 0 560 170" preserveAspectRatio="xMidYMid meet" focusable="false">
-          <defs>
-            <linearGradient id="tarja-ceu" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0" stop-color="#0A3D91" stop-opacity=".55"/>
-              <stop offset=".55" stop-color="#0E6E7E" stop-opacity=".35"/>
-              <stop offset="1" stop-color="#1FA463" stop-opacity=".30"/>
-            </linearGradient>
-            <linearGradient id="tarja-fade-l" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#000" stop-opacity="0"/>
-            </linearGradient>
-            <linearGradient id="tarja-fade-r" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000"/>
-            </linearGradient>
-            <linearGradient id="tarja-fade-t" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#000" stop-opacity="0"/>
-            </linearGradient>
-            <linearGradient id="tarja-fade-b" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000"/>
-            </linearGradient>
-            <mask id="tarja-fade"><rect x="0" y="0" width="560" height="170" fill="#fff"/>
-              <rect x="0" y="0" width="95" height="170" fill="url(#tarja-fade-l)"/>
-              <rect x="465" y="0" width="95" height="170" fill="url(#tarja-fade-r)"/>
-              <rect x="0" y="0" width="560" height="40" fill="url(#tarja-fade-t)"/>
-              <rect x="0" y="138" width="560" height="32" fill="url(#tarja-fade-b)"/></mask>
-          </defs>
-          <g mask="url(#tarja-fade)">
-          <rect x="0" y="0" width="560" height="170" fill="url(#tarja-ceu)"/>
-          <g fill="rgba(6,32,74,.38)">
-            <rect x="18" y="58" width="34" height="74"/><rect x="60" y="40" width="26" height="92"/>
-            <rect x="94" y="66" width="40" height="66"/><rect x="150" y="30" width="24" height="102"/>
-            <rect x="182" y="56" width="36" height="76"/><rect x="300" y="44" width="28" height="88"/>
-            <rect x="336" y="64" width="42" height="68"/><rect x="392" y="36" width="24" height="96"/>
-            <rect x="424" y="60" width="34" height="72"/>
-          </g>
-          <g fill="rgba(190,230,255,.5)">
-            <rect x="66" y="50" width="5" height="6"/><rect x="76" y="64" width="5" height="6"/>
-            <rect x="156" y="42" width="5" height="6"/><rect x="156" y="58" width="5" height="6"/>
-            <rect x="398" y="48" width="5" height="6"/><rect x="398" y="64" width="5" height="6"/>
-          </g>
-          <g fill="rgba(9,80,52,.55)">
-            <circle cx="492" cy="82" r="26"/><circle cx="526" cy="94" r="20"/><circle cx="462" cy="96" r="17"/>
-            <rect x="488" y="100" width="7" height="32"/><rect x="522" y="106" width="6" height="26"/>
-          </g>
-          <rect x="0" y="132" width="560" height="38" fill="rgba(5,28,58,.55)"/>
-          <g fill="rgba(255,255,255,.85)">
-            <rect x="6" y="149" width="42" height="5" rx="2.5"/><rect x="76" y="149" width="42" height="5" rx="2.5"/>
-            <rect x="146" y="149" width="42" height="5" rx="2.5"/><rect x="216" y="149" width="42" height="5" rx="2.5"/>
-            <rect x="286" y="149" width="42" height="5" rx="2.5"/><rect x="356" y="149" width="42" height="5" rx="2.5"/>
-            <rect x="426" y="149" width="42" height="5" rx="2.5"/><rect x="496" y="149" width="42" height="5" rx="2.5"/>
-          </g>
-          <g class="carro-fundo" opacity=".38" transform="translate(398,58) scale(.72)">
-          <ellipse cx="100" cy="84" rx="92" ry="7" fill="rgba(3,20,45,.35)"/>
-          <path class="carro-corpo" d="M7 63 L9 47 Q11 37 25 34 L47 30 Q59 13 83 10 L117 10 Q140 11 154 28 L176 34 Q192 38 194 49 L194 63 Q194 68 188 68 L173 68 A21 21 0 0 0 131 68 L73 68 A21 21 0 0 0 31 68 L13 68 Q7 68 7 63 Z"/>
-          <path class="carro-brilho" d="M14 44 Q60 34 120 34 L182 44 Q120 40 60 42 Q30 43 14 44 Z"/>
-          <path class="carro-vidro" d="M58 29 Q68 16 84 15 L96 15 L96 29 Z"/>
-          <path class="carro-vidro" d="M102 15 L116 15 Q132 16 144 29 L102 29 Z"/>
-          <path d="M64 27 Q72 18 82 17" stroke="rgba(255,255,255,.55)" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-          <path d="M99 31 L99 64 M146 32 Q152 46 150 64 M52 31 Q46 46 48 64" stroke="rgba(6,32,74,.22)" stroke-width="2" fill="none"/>
-          <rect x="106" y="38" width="15" height="4" rx="2" fill="rgba(6,32,74,.35)"/>
-          <rect x="60" y="38" width="15" height="4" rx="2" fill="rgba(6,32,74,.35)"/>
-          <path d="M180 42 Q192 44 193 50 Q186 53 178 51 Z" fill="#FFF3C4"/>
-          <path d="M9 44 Q15 42 18 45 Q15 50 9 50 Z" fill="#E5484D"/>
-          <path d="M186 57 L194 57 L194 63 Q194 68 188 68 L184 68 Z" fill="rgba(6,32,74,.28)"/>
-          <g class="roda"><circle cx="52" cy="68" r="16" fill="#141E2B"/><circle cx="52" cy="68" r="8.5" fill="#D9E2EC"/><path d="M52 61 L52 75 M45 68 L59 68 M47 63 L57 73 M57 63 L47 73" stroke="#7C8DA6" stroke-width="2.2"/></g>
-          <g class="roda"><circle cx="152" cy="68" r="16" fill="#141E2B"/><circle cx="152" cy="68" r="8.5" fill="#D9E2EC"/><path d="M152 61 L152 75 M145 68 L159 68 M147 63 L157 73 M157 63 L147 73" stroke="#7C8DA6" stroke-width="2.2"/></g></g>
-          </g>
-          <g class="carro-azul"><g class="linhas-velocidade" stroke="rgba(255,255,255,.85)" stroke-width="3.4" stroke-linecap="round"><path d="M-40 40 L-10 40"/><path d="M-46 54 L-12 54"/><path d="M-38 68 L-10 68"/></g>
-          <ellipse cx="100" cy="84" rx="92" ry="7" fill="rgba(3,20,45,.35)"/>
-          <path class="carro-corpo" d="M7 63 L9 47 Q11 37 25 34 L47 30 Q59 13 83 10 L117 10 Q140 11 154 28 L176 34 Q192 38 194 49 L194 63 Q194 68 188 68 L173 68 A21 21 0 0 0 131 68 L73 68 A21 21 0 0 0 31 68 L13 68 Q7 68 7 63 Z"/>
-          <path class="carro-brilho" d="M14 44 Q60 34 120 34 L182 44 Q120 40 60 42 Q30 43 14 44 Z"/>
-          <path class="carro-vidro" d="M58 29 Q68 16 84 15 L96 15 L96 29 Z"/>
-          <path class="carro-vidro" d="M102 15 L116 15 Q132 16 144 29 L102 29 Z"/>
-          <path d="M64 27 Q72 18 82 17" stroke="rgba(255,255,255,.55)" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-          <path d="M99 31 L99 64 M146 32 Q152 46 150 64 M52 31 Q46 46 48 64" stroke="rgba(6,32,74,.22)" stroke-width="2" fill="none"/>
-          <rect x="106" y="38" width="15" height="4" rx="2" fill="rgba(6,32,74,.35)"/>
-          <rect x="60" y="38" width="15" height="4" rx="2" fill="rgba(6,32,74,.35)"/>
-          <path d="M180 42 Q192 44 193 50 Q186 53 178 51 Z" fill="#FFF3C4"/>
-          <path d="M9 44 Q15 42 18 45 Q15 50 9 50 Z" fill="#E5484D"/>
-          <path d="M186 57 L194 57 L194 63 Q194 68 188 68 L184 68 Z" fill="rgba(6,32,74,.28)"/>
-          <g class="roda"><circle cx="52" cy="68" r="16" fill="#141E2B"/><circle cx="52" cy="68" r="8.5" fill="#D9E2EC"/><path d="M52 61 L52 75 M45 68 L59 68 M47 63 L57 73 M57 63 L47 73" stroke="#7C8DA6" stroke-width="2.2"/></g>
-          <g class="roda"><circle cx="152" cy="68" r="16" fill="#141E2B"/><circle cx="152" cy="68" r="8.5" fill="#D9E2EC"/><path d="M152 61 L152 75 M145 68 L159 68 M147 63 L157 73 M157 63 L147 73" stroke="#7C8DA6" stroke-width="2.2"/></g></g>
-          <g class="carro-branco"><g transform="translate(560,0) scale(-1,1)">
-          <ellipse cx="100" cy="84" rx="92" ry="7" fill="rgba(3,20,45,.35)"/>
-          <path class="carro-corpo" d="M7 63 L9 47 Q11 37 25 34 L47 30 Q59 13 83 10 L117 10 Q140 11 154 28 L176 34 Q192 38 194 49 L194 63 Q194 68 188 68 L173 68 A21 21 0 0 0 131 68 L73 68 A21 21 0 0 0 31 68 L13 68 Q7 68 7 63 Z"/>
-          <path class="carro-brilho" d="M14 44 Q60 34 120 34 L182 44 Q120 40 60 42 Q30 43 14 44 Z"/>
-          <path class="carro-vidro" d="M58 29 Q68 16 84 15 L96 15 L96 29 Z"/>
-          <path class="carro-vidro" d="M102 15 L116 15 Q132 16 144 29 L102 29 Z"/>
-          <path d="M64 27 Q72 18 82 17" stroke="rgba(255,255,255,.55)" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-          <path d="M99 31 L99 64 M146 32 Q152 46 150 64 M52 31 Q46 46 48 64" stroke="rgba(6,32,74,.22)" stroke-width="2" fill="none"/>
-          <rect x="106" y="38" width="15" height="4" rx="2" fill="rgba(6,32,74,.35)"/>
-          <rect x="60" y="38" width="15" height="4" rx="2" fill="rgba(6,32,74,.35)"/>
-          <path d="M180 42 Q192 44 193 50 Q186 53 178 51 Z" fill="#FFF3C4"/>
-          <path d="M9 44 Q15 42 18 45 Q15 50 9 50 Z" fill="#E5484D"/>
-          <path d="M186 57 L194 57 L194 63 Q194 68 188 68 L184 68 Z" fill="rgba(6,32,74,.28)"/>
-          <g class="roda"><circle cx="52" cy="68" r="16" fill="#141E2B"/><circle cx="52" cy="68" r="8.5" fill="#D9E2EC"/><path d="M52 61 L52 75 M45 68 L59 68 M47 63 L57 73 M57 63 L47 73" stroke="#7C8DA6" stroke-width="2.2"/></g>
-          <g class="roda"><circle cx="152" cy="68" r="16" fill="#141E2B"/><circle cx="152" cy="68" r="8.5" fill="#D9E2EC"/><path d="M152 61 L152 75 M145 68 L159 68 M147 63 L157 73 M157 63 L147 73" stroke="#7C8DA6" stroke-width="2.2"/></g></g></g>
-          <g class="impacto"><g transform="translate(270,102) scale(.66) translate(-270,-112)">
-            <path d="M270 78 L278 98 L298 90 L287 108 L306 112 L288 121 L298 138 L280 129 L272 148 L264 130 L246 139 L255 121 L236 116 L254 108 L244 91 L262 99 Z" fill="#FFC53D" stroke="#F59E0B" stroke-width="2.5" stroke-linejoin="round"/>
-            <path d="M252 74 L246 60 M282 72 L288 58" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/>
-          </g></g>
-        </svg>
+      <div class="carro carro-branco">
+        <svg class="linhas linhas-branco" width="30" height="34" viewBox="0 0 30 34"><g stroke="rgba(255,255,255,.85)" stroke-width="3.2" stroke-linecap="round"><path d="M4 6 L28 6"/><path d="M6 17 L30 17"/><path d="M2 28 L26 28"/></g></svg>
+        <svg viewBox="0 0 200 84" aria-hidden="true" focusable="false"><g transform="translate(200,0) scale(-1,1)">
+            <ellipse cx="100" cy="80" rx="90" ry="6" fill="rgba(3,20,45,.35)"/>
+            <path d="M7 60 L9 45 Q11 35 25 32 L47 28 Q59 12 83 9 L117 9 Q140 10 154 26 L176 32 Q192 36 194 47 L194 60 Q194 65 188 65 L173 65 A21 21 0 0 0 131 65 L73 65 A21 21 0 0 0 31 65 L13 65 Q7 65 7 60 Z" fill="#F4F7FA"/>
+            <path d="M14 42 Q60 32 120 32 L182 42 Q120 38 60 40 Q30 41 14 42 Z" fill="rgba(10,42,94,.10)"/>
+            <path d="M58 27 Q68 15 84 14 L96 14 L96 27 Z" fill="#1D3A57"/>
+            <path d="M102 14 L116 14 Q132 15 144 27 L102 27 Z" fill="#1D3A57"/>
+            <path d="M64 25 Q72 17 82 16" stroke="rgba(255,255,255,.55)" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+            <path d="M99 29 L99 61 M146 30 Q152 44 150 61 M52 29 Q46 44 48 61" stroke="rgba(6,32,74,.22)" stroke-width="2" fill="none"/>
+            <rect x="106" y="36" width="15" height="4" rx="2" fill="rgba(6,32,74,.35)"/>
+            <rect x="60" y="36" width="15" height="4" rx="2" fill="rgba(6,32,74,.35)"/>
+            <path d="M180 40 Q192 42 193 48 Q186 51 178 49 Z" fill="#FFF3C4"/>
+            <path d="M9 42 Q15 40 18 43 Q15 48 9 48 Z" fill="#E5484D"/>
+            <g class="roda"><circle cx="52" cy="65" r="15" fill="#141E2B"/><circle cx="52" cy="65" r="8" fill="#D9E2EC"/><path d="M52 58 L52 72 M45 65 L59 65 M47 60 L57 70 M57 60 L47 70" stroke="#7C8DA6" stroke-width="2.2"/></g>
+            <g class="roda"><circle cx="152" cy="65" r="15" fill="#141E2B"/><circle cx="152" cy="65" r="8" fill="#D9E2EC"/><path d="M152 58 L152 72 M145 65 L159 65 M147 60 L157 70 M157 60 L147 70" stroke="#7C8DA6" stroke-width="2.2"/></g></g></svg>
       </div>
-      <div class="checklist-tarja-botoes">
-        <a href="checklist-auto.html" aria-label="Seguro auto — preencher o checklist para cotação">Seguro auto →</a>
+      <svg class="impacto" viewBox="0 0 80 80" focusable="false">
+        <path d="M40 6 L47 26 L66 17 L55 34 L74 38 L56 45 L66 62 L48 53 L41 72 L34 54 L16 63 L25 46 L6 41 L24 34 L14 17 L32 25 Z" fill="#FFC53D" stroke="#F59E0B" stroke-width="2.5" stroke-linejoin="round"/>
+      </svg>
       </div>
+      <div class="predio predio-frente" aria-hidden="true"><svg viewBox="0 0 260 150" focusable="false">
+        <ellipse cx="130" cy="146" rx="122" ry="4" fill="rgba(3,20,45,.30)"/>
+        <path fill-rule="evenodd" fill="#F4F8FB" d="M20 34 H240 Q246 34 246 40 V136 Q246 142 240 142 H20 Q14 142 14 136 V40 Q14 34 20 34 Z M34 62 H192 V142 H34 Z"/>
+        <rect x="34" y="62" width="158" height="80" fill="none" stroke="rgba(10,42,94,.35)" stroke-width="2"/>
+        <rect x="204" y="72" width="32" height="26" rx="3" fill="#BFE3F5"/>
+        <path d="M204 85 H236 M220 72 V98" stroke="rgba(10,42,94,.45)" stroke-width="2"/>
+        <rect x="208" y="106" width="24" height="36" rx="3" fill="#D7E5EF"/>
+        <circle cx="227" cy="124" r="2.4" fill="#33506E"/>
+        <rect x="8" y="10" width="244" height="36" rx="7" fill="#0A2A5E"/>
+        <rect x="8" y="42" width="244" height="4" fill="#1B8FE0"/>
+  <text x="130" y="36" text-anchor="middle" font-family="-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif" font-size="21" font-weight="800" fill="#FFFFFF">Seguro auto →</text>
+        <g>
+          <circle cx="4" cy="96" r="19" fill="#15965F"/><circle cx="-6" cy="108" r="13" fill="#1FA463"/>
+          <rect x="1" y="110" width="6" height="32" fill="#0D5C3F"/>
+          <circle cx="258" cy="92" r="21" fill="#15965F"/><circle cx="268" cy="106" r="14" fill="#1FA463"/>
+          <rect x="255" y="108" width="6" height="34" fill="#0D5C3F"/>
+        </g>
+        <path d="M196 142 l3 -12 h10 l3 12 Z" fill="#33506E"/>
+        <circle cx="204" cy="126" r="7" fill="#1FA463"/>
+      </svg></div>
+      <div class="porta-garagem" aria-hidden="true"></div>
+      <a class="estabelecimento" href="checklist-auto.html" aria-label="Seguro auto — preencher o checklist para cotação"></a>
+    </div>
     </div>
   </div>
 
