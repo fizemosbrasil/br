@@ -1834,7 +1834,17 @@ header.scrolled{box-shadow:0 12px 30px rgba(6,32,74,.3)!important}
 .promotores-sub{color:var(--ink-soft,#4E6178);font-weight:500;margin-top:.75rem;max-width:44ch}
 .promotores-ganho{margin-top:.9rem;max-width:44ch;color:var(--navy,#0A2A5E);font-weight:700;font-size:.98rem;line-height:1.45}
 .promotores-ganho strong{color:var(--green,#178A43)}
-.promotores-cta{display:inline-flex;align-items:center;gap:.55rem;margin-top:1.05rem;padding:.72rem 1.25rem;border-radius:999px;background:#fff;color:var(--navy,#0A2A5E);border:1.5px solid var(--line,#DCE6F2);font-weight:700;font-size:.95rem;text-decoration:none;box-shadow:0 8px 20px rgba(10,42,94,.08);transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.promotores-cta-wrap{margin-top:1.05rem}
+.promotores-cta-wrap summary{list-style:none;cursor:pointer;margin-top:0}
+.promotores-cta-wrap summary::-webkit-details-marker{display:none}
+.promotores-cta-wrap summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--green,#178A43);border-bottom:2px solid var(--green,#178A43);transform:rotate(45deg);transition:transform .25s ease;margin-left:.15rem}
+.promotores-cta-wrap[open] summary::after{transform:rotate(225deg)}
+.promotores-email{margin-top:.8rem;max-width:44ch;padding:.85rem 1rem;border:1.5px solid var(--line,#DCE6F2);border-radius:14px;background:#fff;color:var(--ink-soft,#4E6178);font-weight:500;font-size:.95rem;line-height:1.5;box-shadow:0 8px 20px rgba(10,42,94,.06)}
+.promotores-email a{color:var(--navy,#0A2A5E);font-weight:700;text-decoration:underline;text-decoration-color:var(--green-bright,#1FA84F);text-underline-offset:3px;word-break:break-all}
+@media (max-width:760px){.promotores-email{margin-inline:auto}}
+a.promotores-cta.promotores-cta-mobile{display:none}
+@media (max-width:760px){.promotores-cta-wrap{display:none}a.promotores-cta.promotores-cta-mobile{display:inline-flex;margin-top:1.05rem}}
+.promotores-cta{display:inline-flex;align-items:center;gap:.55rem;padding:.72rem 1.25rem;border-radius:999px;background:#fff;color:var(--navy,#0A2A5E);border:1.5px solid var(--line,#DCE6F2);font-weight:700;font-size:.95rem;text-decoration:none;box-shadow:0 8px 20px rgba(10,42,94,.08);transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
 .promotores-cta:hover{transform:translateY(-1px);border-color:var(--green-bright,#1FA84F);box-shadow:0 12px 26px rgba(10,42,94,.12)}
 .promotores-cta svg{flex:0 0 auto}
 .promotores-palco{position:relative;width:min(100%,260px);margin-inline:auto}
@@ -2459,8 +2469,13 @@ header.scrolled{box-shadow:0 12px 30px rgba(6,32,74,.3)!important}
           <h2 id="promotores-titulo">Promotores da Marca</h2>
           <p class="promotores-sub">Gente da nossa comunidade que apresenta a Corretora Fizemos com orgulho, pertinho de você. Conheça quem já faz parte do time Fizemos.</p>
           <p class="promotores-ganho">Promotor da marca ganha <strong>R$ 100</strong> por contrato de plano de saúde ou consórcio fechado.</p>
-          <a class="promotores-cta" href="mailto:fizemos@corretorafizemos.com?subject=Candidatura%20a%20promotor%20da%20marca&body=Ol%C3%A1%2C%20equipe%20Fizemos%21%20Quero%20me%20candidatar%20a%20promotor%28a%29%20da%20marca%20Corretora%20Fizemos.%0A%0ANome%3A%20%0ACidade%3A%20%0AWhatsApp%3A%20%0AInstagram%3A%20%0A" aria-label="Candidatar-se a promotor da marca pelo e-mail da Corretora Fizemos">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#178A43" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          <details class="promotores-cta-wrap">
+            <summary class="promotores-cta" aria-label="Quero ser promotor da marca: mostrar o e-mail de candidatura"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#178A43" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            Quero ser promotor(a) da marca
+            </summary>
+            <p class="promotores-email">Envie um e-mail com a sua solicitação para o endereço <a href="mailto:fizemos@corretorafizemos.com?subject=Candidatura%20a%20promotor%20da%20marca&body=Ol%C3%A1%2C%20equipe%20Fizemos%21%20Quero%20me%20candidatar%20a%20promotor%28a%29%20da%20marca%20Corretora%20Fizemos.%0A%0ANome%3A%20%0ACidade%3A%20%0AWhatsApp%3A%20%0AInstagram%3A%20%0A">fizemos@corretorafizemos.com</a></p>
+          </details>
+          <a class="promotores-cta promotores-cta-mobile" href="mailto:fizemos@corretorafizemos.com?subject=Candidatura%20a%20promotor%20da%20marca&body=Ol%C3%A1%2C%20equipe%20Fizemos%21%20Quero%20me%20candidatar%20a%20promotor%28a%29%20da%20marca%20Corretora%20Fizemos.%0A%0ANome%3A%20%0ACidade%3A%20%0AWhatsApp%3A%20%0AInstagram%3A%20%0A" aria-label="Candidatar-se a promotor da marca pelo e-mail da Corretora Fizemos"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#178A43" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
             Quero ser promotor(a) da marca
           </a>
         </div>
