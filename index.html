@@ -1683,6 +1683,43 @@ header.scrolled{box-shadow:0 12px 30px rgba(6,32,74,.3)!important}
 }
 .tarja-v5-wrap{background:linear-gradient(100deg,#06265C 0%,#0A2A5E 34%,#0D5C63 66%,#15965F 100%)}
 .tarja-v5-wrap .tarja-v5{max-width:1280px;margin:0 auto;border-radius:0;background:transparent}
+
+/* tarja-fina-canto-a-canto-29-12: correcao do Gerbson apos ver no
+   aparelho ("a altura ficou muito alta... tem que pegar de um canto
+   a outro no computador... carros, guincho e conveniencia tudo menor,
+   animacao menor e sutil, esta muito grotesco"). Tarja de 150/190px
+   para 90/106px, largura total sem bloco centrado, cena menor
+   ancorada a direita no computador e proporcional no celular. */
+.tarja-v5-wrap{width:100%}
+.tarja-v5-wrap .tarja-v5{max-width:none;width:100%;margin:0;height:90px;
+  --car-w:66px;--blue-left:max(44%,calc(100% - 440px));
+  --white-left:calc(var(--blue-left) + 66px);--car-bottom:11px;
+  --blue-in:calc(-100cqw + 330px);--white-in:500px;--exit-x:420px;--lift:-17px;
+  --tow-left:calc(var(--blue-left) - 8px);--tow-w:198px;
+  --tow-in:calc(-100cqw + 220px);--tow-bottom:8px;
+  --impact-left:var(--white-left);--impact-bottom:34px;
+  --predio-w:144px;--predio-right:16px;--predio-bottom:4px}
+.tarja-v5 .ceu{opacity:.55}
+.tarja-v5 .rua{height:26px}
+.tarja-v5 .rua::after{bottom:8px;height:4px}
+.tarja-v5 .tarja-texto{left:28px;top:28px}
+.tarja-v5 h2{font-size:clamp(15px,1.35cqw,19px)}
+.tarja-v5 .carro-fundo{width:48px;bottom:24px}
+.tarja-v5 .impacto{width:28px}
+@media (max-width:760px){
+  .tarja-v5-wrap .tarja-v5{height:106px;
+    --car-w:10.8cqw;--blue-left:29%;--white-left:39.8%;--car-bottom:9px;
+    --blue-in:-40cqw;--white-in:68cqw;--exit-x:66cqw;--lift:-2.4cqw;
+    --tow-left:27.5%;--tow-w:32.3cqw;--tow-in:-58cqw;--tow-bottom:6px;
+    --impact-left:39.8%;--impact-bottom:30px;
+    --predio-w:27cqw;--predio-right:8px;--predio-bottom:3px}
+  .tarja-v5 .rua{height:20px}
+  .tarja-v5 .rua::after{bottom:6px;height:3px}
+  .tarja-v5 .tarja-texto{left:16px;top:25px}
+  .tarja-v5 h2{font-size:clamp(11px,3.3cqw,13px)}
+  .tarja-v5 .carro-fundo{width:8.2cqw;bottom:20px}
+  .tarja-v5 .impacto{width:24px}
+}
 </style>
 </head>
 <body>
