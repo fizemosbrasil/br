@@ -1546,6 +1546,86 @@ header.scrolled{box-shadow:0 12px 30px rgba(6,32,74,.3)!important}
   background:linear-gradient(180deg,rgba(8,52,124,.52) 0%,rgba(8,52,124,.20) 55%,rgba(8,52,124,0) 100%)}
 @media (prefers-reduced-motion:reduce){header::before{animation:none}}
 </style>
+
+<style>
+/* tarja-checklist-animada-29-12: nova tarja do exemplo do Gerbson,
+   reconstruida em HTML/CSS/SVG vetorial (sem esticar a imagem raster,
+   para nao despixelar). Carro azul vem da esquerda, bate de frente no
+   branco, estrela de impacto, leve recuo, pausa e o ciclo recomeca
+   com fade, sem salto. Sutil, fluido, azul-marinho e verde. */
+.tarja-checklist-animada-29-12{display:grid!important;flex-wrap:nowrap;
+  grid-template-columns:minmax(300px,1.12fr) minmax(330px,1fr) auto;
+  align-items:center;gap:.6rem 1.1rem;overflow:hidden;
+  padding-top:.55rem;padding-bottom:.55rem;
+  background:
+    radial-gradient(42% 150% at 82% 0%,rgba(94,234,172,.28) 0%,rgba(94,234,172,0) 62%),
+    linear-gradient(100deg,#06265C 0%,#0A2A5E 36%,#0D5C63 68%,#15965F 100%)!important}
+.tarja-checklist-animada-29-12 .tarja-texto{border-left:4px solid #57B6E8;
+  padding-left:1rem;border-radius:2px;min-width:0}
+.tarja-checklist-animada-29-12 h2{font-size:clamp(1.2rem,2.5vw,1.72rem);letter-spacing:-.01em}
+.tarja-checklist-animada-29-12 h2 span{color:#5EC8F2}
+.tarja-checklist-animada-29-12 p{font-size:clamp(.92rem,1.5vw,1.05rem)}
+.tarja-cena{min-width:0;line-height:0}
+.tarja-cena svg{width:100%;height:auto;max-height:158px;display:block}
+.tarja-checklist-animada-29-12 .checklist-tarja-botoes{flex-wrap:nowrap}
+.tarja-checklist-animada-29-12 .checklist-tarja-botoes a{white-space:nowrap;
+  transition:transform .25s ease,box-shadow .25s ease}
+.carro-azul{--corpo:#1B8FE0;--brilho:rgba(255,255,255,.30);--vidro:#12314F;
+  transform:translate(82px,52px) scale(.96);
+  animation:tarja-azul 6.5s ease-in-out infinite;will-change:transform,opacity}
+.carro-branco{--corpo:#F4F7FA;--brilho:rgba(10,42,94,.10);--vidro:#1D3A57;
+  transform:translate(-78px,52px) scale(.96);
+  animation:tarja-branco 6.5s ease-in-out infinite;will-change:transform,opacity}
+.carro-fundo{--corpo:#CFE8DD;--brilho:rgba(255,255,255,.25);--vidro:#2C5A54}
+.carro-corpo{fill:var(--corpo)}
+.carro-brilho{fill:var(--brilho)}
+.carro-vidro{fill:var(--vidro)}
+.carro-azul .roda{transform-box:fill-box;transform-origin:center;
+  animation:tarja-roda 6.5s ease-in-out infinite}
+.linhas-velocidade{opacity:0;animation:tarja-linhas 6.5s ease-in-out infinite}
+.impacto{transform-box:fill-box;transform-origin:center;opacity:1;
+  animation:tarja-impacto 6.5s ease-in-out infinite;will-change:transform,opacity}
+@keyframes tarja-azul{
+  0%{transform:translate(-128px,52px) scale(.96);opacity:0}
+  6%{opacity:1}
+  30%{transform:translate(82px,52px) scale(.96);opacity:1}
+  36%{transform:translate(73px,52px) scale(.96) rotate(-.7deg)}
+  44%,80%{transform:translate(77px,52px) scale(.96);opacity:1}
+  90%,100%{transform:translate(77px,52px) scale(.96);opacity:0}}
+@keyframes tarja-branco{
+  0%,30%{transform:translate(-78px,52px) scale(.96);opacity:1}
+  36%{transform:translate(-67px,52px) scale(.96) rotate(.7deg);opacity:1}
+  44%,80%{transform:translate(-72px,52px) scale(.96);opacity:1}
+  90%,100%{transform:translate(-72px,52px) scale(.96);opacity:0}}
+@keyframes tarja-roda{
+  0%{transform:rotate(0deg)}30%{transform:rotate(560deg)}
+  36%{transform:rotate(535deg)}44%,100%{transform:rotate(545deg)}}
+@keyframes tarja-linhas{
+  0%,5%{opacity:0}
+  14%,27%{opacity:.9}
+  32%,100%{opacity:0}}
+@keyframes tarja-impacto{
+  0%,29%{opacity:0;transform:scale(.3) rotate(-14deg)}
+  33%{opacity:1;transform:scale(1.18) rotate(4deg)}
+  40%{opacity:1;transform:scale(1) rotate(0deg)}
+  62%{opacity:1;transform:scale(1.04)}
+  80%,100%{opacity:0;transform:scale(.92)}}
+@media (max-width:1024px){
+  .tarja-checklist-animada-29-12{grid-template-columns:minmax(250px,1fr) minmax(280px,1fr) auto}
+}
+@media (max-width:760px){
+  .tarja-checklist-animada-29-12{grid-template-columns:minmax(0,1fr) auto;
+    gap:.35rem .7rem;padding:.95rem 1rem 1rem}
+  .tarja-checklist-animada-29-12 .tarja-texto{grid-column:1/-1;padding-left:.8rem}
+  .tarja-checklist-animada-29-12 h2{font-size:1.22rem}
+  .tarja-cena svg{max-height:104px}
+  .tarja-checklist-animada-29-12 .checklist-tarja-botoes a{padding:.62rem .95rem;font-size:.94rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .carro-azul,.carro-branco,.carro-azul .roda,.linhas-velocidade,.impacto{animation:none}
+  .linhas-velocidade{opacity:0}
+}
+</style>
 </head>
 <body>
 
@@ -1627,10 +1707,113 @@ header.scrolled{box-shadow:0 12px 30px rgba(6,32,74,.3)!important}
          Solicitar Cotação logo abaixo do banner, fora da arte, sem
          cobrir nada. O botão abre o formulário do Zefo. -->
     <!-- cabecalho-checklist-fotos-28-12: tarja do checklist abaixo do banner -->
-    <div class="checklist-tarja">
-      <div>
-        <h2>Preencha o checklist de acordo com o que você precisa</h2>
+    <div class="checklist-tarja tarja-checklist-animada-29-12">
+      <div class="tarja-texto">
+        <h2>Preencha o <span>checklist</span> de acordo com o que você precisa</h2>
         <p>Uma pergunta por vez, rapidinho, e envie para a gente cotar para você.</p>
+      </div>
+      <div class="tarja-cena" aria-hidden="true">
+        <svg viewBox="0 0 560 170" preserveAspectRatio="xMidYMid meet" focusable="false">
+          <defs>
+            <linearGradient id="tarja-ceu" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#0A3D91" stop-opacity=".55"/>
+              <stop offset=".55" stop-color="#0E6E7E" stop-opacity=".35"/>
+              <stop offset="1" stop-color="#1FA463" stop-opacity=".30"/>
+            </linearGradient>
+            <linearGradient id="tarja-fade-l" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#000" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="tarja-fade-r" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000"/>
+            </linearGradient>
+            <linearGradient id="tarja-fade-t" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#000" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="tarja-fade-b" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000"/>
+            </linearGradient>
+            <mask id="tarja-fade"><rect x="0" y="0" width="560" height="170" fill="#fff"/>
+              <rect x="0" y="0" width="95" height="170" fill="url(#tarja-fade-l)"/>
+              <rect x="465" y="0" width="95" height="170" fill="url(#tarja-fade-r)"/>
+              <rect x="0" y="0" width="560" height="40" fill="url(#tarja-fade-t)"/>
+              <rect x="0" y="138" width="560" height="32" fill="url(#tarja-fade-b)"/></mask>
+          </defs>
+          <g mask="url(#tarja-fade)">
+          <rect x="0" y="0" width="560" height="170" fill="url(#tarja-ceu)"/>
+          <g fill="rgba(6,32,74,.38)">
+            <rect x="18" y="58" width="34" height="74"/><rect x="60" y="40" width="26" height="92"/>
+            <rect x="94" y="66" width="40" height="66"/><rect x="150" y="30" width="24" height="102"/>
+            <rect x="182" y="56" width="36" height="76"/><rect x="300" y="44" width="28" height="88"/>
+            <rect x="336" y="64" width="42" height="68"/><rect x="392" y="36" width="24" height="96"/>
+            <rect x="424" y="60" width="34" height="72"/>
+          </g>
+          <g fill="rgba(190,230,255,.5)">
+            <rect x="66" y="50" width="5" height="6"/><rect x="76" y="64" width="5" height="6"/>
+            <rect x="156" y="42" width="5" height="6"/><rect x="156" y="58" width="5" height="6"/>
+            <rect x="398" y="48" width="5" height="6"/><rect x="398" y="64" width="5" height="6"/>
+          </g>
+          <g fill="rgba(9,80,52,.55)">
+            <circle cx="492" cy="82" r="26"/><circle cx="526" cy="94" r="20"/><circle cx="462" cy="96" r="17"/>
+            <rect x="488" y="100" width="7" height="32"/><rect x="522" y="106" width="6" height="26"/>
+          </g>
+          <rect x="0" y="132" width="560" height="38" fill="rgba(5,28,58,.55)"/>
+          <g fill="rgba(255,255,255,.85)">
+            <rect x="6" y="149" width="42" height="5" rx="2.5"/><rect x="76" y="149" width="42" height="5" rx="2.5"/>
+            <rect x="146" y="149" width="42" height="5" rx="2.5"/><rect x="216" y="149" width="42" height="5" rx="2.5"/>
+            <rect x="286" y="149" width="42" height="5" rx="2.5"/><rect x="356" y="149" width="42" height="5" rx="2.5"/>
+            <rect x="426" y="149" width="42" height="5" rx="2.5"/><rect x="496" y="149" width="42" height="5" rx="2.5"/>
+          </g>
+          <g class="carro-fundo" opacity=".38" transform="translate(398,58) scale(.72)">
+          <ellipse cx="100" cy="84" rx="92" ry="7" fill="rgba(3,20,45,.35)"/>
+          <path class="carro-corpo" d="M7 63 L9 47 Q11 37 25 34 L47 30 Q59 13 83 10 L117 10 Q140 11 154 28 L176 34 Q192 38 194 49 L194 63 Q194 68 188 68 L173 68 A21 21 0 0 0 131 68 L73 68 A21 21 0 0 0 31 68 L13 68 Q7 68 7 63 Z"/>
+          <path class="carro-brilho" d="M14 44 Q60 34 120 34 L182 44 Q120 40 60 42 Q30 43 14 44 Z"/>
+          <path class="carro-vidro" d="M58 29 Q68 16 84 15 L96 15 L96 29 Z"/>
+          <path class="carro-vidro" d="M102 15 L116 15 Q132 16 144 29 L102 29 Z"/>
+          <path d="M64 27 Q72 18 82 17" stroke="rgba(255,255,255,.55)" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+          <path d="M99 31 L99 64 M146 32 Q152 46 150 64 M52 31 Q46 46 48 64" stroke="rgba(6,32,74,.22)" stroke-width="2" fill="none"/>
+          <rect x="106" y="38" width="15" height="4" rx="2" fill="rgba(6,32,74,.35)"/>
+          <rect x="60" y="38" width="15" height="4" rx="2" fill="rgba(6,32,74,.35)"/>
+          <path d="M180 42 Q192 44 193 50 Q186 53 178 51 Z" fill="#FFF3C4"/>
+          <path d="M9 44 Q15 42 18 45 Q15 50 9 50 Z" fill="#E5484D"/>
+          <path d="M186 57 L194 57 L194 63 Q194 68 188 68 L184 68 Z" fill="rgba(6,32,74,.28)"/>
+          <g class="roda"><circle cx="52" cy="68" r="16" fill="#141E2B"/><circle cx="52" cy="68" r="8.5" fill="#D9E2EC"/><path d="M52 61 L52 75 M45 68 L59 68 M47 63 L57 73 M57 63 L47 73" stroke="#7C8DA6" stroke-width="2.2"/></g>
+          <g class="roda"><circle cx="152" cy="68" r="16" fill="#141E2B"/><circle cx="152" cy="68" r="8.5" fill="#D9E2EC"/><path d="M152 61 L152 75 M145 68 L159 68 M147 63 L157 73 M157 63 L147 73" stroke="#7C8DA6" stroke-width="2.2"/></g></g>
+          </g>
+          <g class="carro-azul"><g class="linhas-velocidade" stroke="rgba(255,255,255,.85)" stroke-width="3.4" stroke-linecap="round"><path d="M-40 40 L-10 40"/><path d="M-46 54 L-12 54"/><path d="M-38 68 L-10 68"/></g>
+          <ellipse cx="100" cy="84" rx="92" ry="7" fill="rgba(3,20,45,.35)"/>
+          <path class="carro-corpo" d="M7 63 L9 47 Q11 37 25 34 L47 30 Q59 13 83 10 L117 10 Q140 11 154 28 L176 34 Q192 38 194 49 L194 63 Q194 68 188 68 L173 68 A21 21 0 0 0 131 68 L73 68 A21 21 0 0 0 31 68 L13 68 Q7 68 7 63 Z"/>
+          <path class="carro-brilho" d="M14 44 Q60 34 120 34 L182 44 Q120 40 60 42 Q30 43 14 44 Z"/>
+          <path class="carro-vidro" d="M58 29 Q68 16 84 15 L96 15 L96 29 Z"/>
+          <path class="carro-vidro" d="M102 15 L116 15 Q132 16 144 29 L102 29 Z"/>
+          <path d="M64 27 Q72 18 82 17" stroke="rgba(255,255,255,.55)" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+          <path d="M99 31 L99 64 M146 32 Q152 46 150 64 M52 31 Q46 46 48 64" stroke="rgba(6,32,74,.22)" stroke-width="2" fill="none"/>
+          <rect x="106" y="38" width="15" height="4" rx="2" fill="rgba(6,32,74,.35)"/>
+          <rect x="60" y="38" width="15" height="4" rx="2" fill="rgba(6,32,74,.35)"/>
+          <path d="M180 42 Q192 44 193 50 Q186 53 178 51 Z" fill="#FFF3C4"/>
+          <path d="M9 44 Q15 42 18 45 Q15 50 9 50 Z" fill="#E5484D"/>
+          <path d="M186 57 L194 57 L194 63 Q194 68 188 68 L184 68 Z" fill="rgba(6,32,74,.28)"/>
+          <g class="roda"><circle cx="52" cy="68" r="16" fill="#141E2B"/><circle cx="52" cy="68" r="8.5" fill="#D9E2EC"/><path d="M52 61 L52 75 M45 68 L59 68 M47 63 L57 73 M57 63 L47 73" stroke="#7C8DA6" stroke-width="2.2"/></g>
+          <g class="roda"><circle cx="152" cy="68" r="16" fill="#141E2B"/><circle cx="152" cy="68" r="8.5" fill="#D9E2EC"/><path d="M152 61 L152 75 M145 68 L159 68 M147 63 L157 73 M157 63 L147 73" stroke="#7C8DA6" stroke-width="2.2"/></g></g>
+          <g class="carro-branco"><g transform="translate(560,0) scale(-1,1)">
+          <ellipse cx="100" cy="84" rx="92" ry="7" fill="rgba(3,20,45,.35)"/>
+          <path class="carro-corpo" d="M7 63 L9 47 Q11 37 25 34 L47 30 Q59 13 83 10 L117 10 Q140 11 154 28 L176 34 Q192 38 194 49 L194 63 Q194 68 188 68 L173 68 A21 21 0 0 0 131 68 L73 68 A21 21 0 0 0 31 68 L13 68 Q7 68 7 63 Z"/>
+          <path class="carro-brilho" d="M14 44 Q60 34 120 34 L182 44 Q120 40 60 42 Q30 43 14 44 Z"/>
+          <path class="carro-vidro" d="M58 29 Q68 16 84 15 L96 15 L96 29 Z"/>
+          <path class="carro-vidro" d="M102 15 L116 15 Q132 16 144 29 L102 29 Z"/>
+          <path d="M64 27 Q72 18 82 17" stroke="rgba(255,255,255,.55)" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+          <path d="M99 31 L99 64 M146 32 Q152 46 150 64 M52 31 Q46 46 48 64" stroke="rgba(6,32,74,.22)" stroke-width="2" fill="none"/>
+          <rect x="106" y="38" width="15" height="4" rx="2" fill="rgba(6,32,74,.35)"/>
+          <rect x="60" y="38" width="15" height="4" rx="2" fill="rgba(6,32,74,.35)"/>
+          <path d="M180 42 Q192 44 193 50 Q186 53 178 51 Z" fill="#FFF3C4"/>
+          <path d="M9 44 Q15 42 18 45 Q15 50 9 50 Z" fill="#E5484D"/>
+          <path d="M186 57 L194 57 L194 63 Q194 68 188 68 L184 68 Z" fill="rgba(6,32,74,.28)"/>
+          <g class="roda"><circle cx="52" cy="68" r="16" fill="#141E2B"/><circle cx="52" cy="68" r="8.5" fill="#D9E2EC"/><path d="M52 61 L52 75 M45 68 L59 68 M47 63 L57 73 M57 63 L47 73" stroke="#7C8DA6" stroke-width="2.2"/></g>
+          <g class="roda"><circle cx="152" cy="68" r="16" fill="#141E2B"/><circle cx="152" cy="68" r="8.5" fill="#D9E2EC"/><path d="M152 61 L152 75 M145 68 L159 68 M147 63 L157 73 M157 63 L147 73" stroke="#7C8DA6" stroke-width="2.2"/></g></g></g>
+          <g class="impacto"><g transform="translate(270,102) scale(.66) translate(-270,-112)">
+            <path d="M270 78 L278 98 L298 90 L287 108 L306 112 L288 121 L298 138 L280 129 L272 148 L264 130 L246 139 L255 121 L236 116 L254 108 L244 91 L262 99 Z" fill="#FFC53D" stroke="#F59E0B" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M252 74 L246 60 M282 72 L288 58" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/>
+          </g></g>
+        </svg>
       </div>
       <div class="checklist-tarja-botoes">
         <a href="checklist-auto.html" aria-label="Seguro auto — preencher o checklist para cotação">Seguro auto →</a>
