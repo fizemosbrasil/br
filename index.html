@@ -78,9 +78,14 @@
   .faq-suggestions a:hover,.faq-suggestions a:focus{background:var(--green-soft)}
   .faq-suggestions small{color:var(--green);font-weight:700;text-transform:uppercase;font-size:.7rem;letter-spacing:.04em}
   .faq-empty{margin-top:.7rem;color:var(--ink-soft)}
-  .faq-carousel{overflow:hidden;touch-action:pan-y;cursor:grab}
+  /* FAQ carrossel infinito continuo + zoom (31/12, aprovado por Gerbson):
+     desliza sem parar, um pouco mais devagar que os logos (46-52px/s),
+     pausa ao encostar/mouse e de vez em quando um cartao aumenta. */
+  .faq-carousel{overflow:hidden;touch-action:pan-y;cursor:grab;padding-block:14px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
   .faq-carousel.faq-dragging{cursor:grabbing}
-  .faq-track{display:flex;gap:1rem;transition:transform .8s ease;will-change:transform;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+  .faq-track{display:flex;gap:1rem;will-change:transform;touch-action:pan-y;user-select:none;-webkit-user-select:none;width:max-content}
+  .faq-track .faq-card{transition:transform .6s ease,box-shadow .6s ease}
+  .faq-track .faq-card.faq-zoom{transform:scale(1.07);box-shadow:0 14px 34px rgba(6,30,69,.35);outline:2px solid var(--green-bright);z-index:2}
   .faq-track.faq-no-transition{transition:none}
   .faq-track .faq-card{touch-action:pan-y}
   .faq-track a{-webkit-user-drag:none}
@@ -2702,6 +2707,36 @@ a.promotores-cta.promotores-cta-mobile{display:none}
           <p>Ajuda na disciplina de longo prazo e pode ter benefício fiscal conforme o regime escolhido. Mas taxa alta come o ganho: compare o custo antes de decidir onde guardar.</p>
           <a class="faq-more" href="previdencia-privada-compensa.html">Ler a resposta completa →</a>
         </article>
+        <article class="faq-card" data-busca="seguro auto carro seguro carro comeca valer vigencia inicio apolice esperar mes proposta aceita primeira parcela fiz o seguro hoje, já começa a valer ou tem que esperar um mês?">
+          <span class="faq-tag">Seguro auto</span>
+          <h3><a href="seguro-carro-comeca-valer-quando.html">Fiz o seguro hoje, já começa a valer ou tem que esperar um mês?</a></h3>
+          <p>Na maioria dos casos, ele vale a partir da data e da hora de início da apólice, depois que a proposta é aceita e a primeira parcela é paga, sem precisar esperar um mês. Algumas coberturas podem ter regra própria, como vidros ou carro reserva. Antes de fechar, a equipe Fizemos confirma a data de início e o que já está valendo.</p>
+          <a class="faq-more" href="seguro-carro-comeca-valer-quando.html">Ler a resposta completa →</a>
+        </article>
+        <article class="faq-card" data-busca="seguro auto carro seguro carro parcelar parcelado a vista boleto cartao juros mensalidade pagar por mes dá para parcelar o seguro do carro ou tem que pagar à vista?">
+          <span class="faq-tag">Seguro auto</span>
+          <h3><a href="seguro-carro-parcelar-ou-a-vista.html">Dá para parcelar o seguro do carro ou tem que pagar à vista?</a></h3>
+          <p>Dá para parcelar, no cartão ou no boleto, conforme a seguradora. Algumas parcelas têm juros, outras não. Na cotação, a gente mostra o total à vista e o total parcelado, para você escolher sem surpresa.</p>
+          <a class="faq-more" href="seguro-carro-parcelar-ou-a-vista.html">Ler a resposta completa →</a>
+        </article>
+        <article class="faq-card" data-busca="seguro auto carro carro usado segurozinho vale a pena guincho assistencia 24 horas quebrou estrada roubo furto meu carro é usado e já gastei para arrumar. vale a pena fazer um segurozinho?">
+          <span class="faq-tag">Seguro auto</span>
+          <h3><a href="carro-usado-vale-segurozinho.html">Meu carro é usado e já gastei para arrumar. Vale a pena fazer um segurozinho?</a></h3>
+          <p>Vale principalmente para o prejuízo grande: roubo, furto, perda total e dano a outra pessoa. Para quando o carro quebrar na estrada, o que ajuda é a assistência 24 horas com guincho. Dá para montar uma proteção mais enxuta, sem pagar por cobertura que você não precisa.</p>
+          <a class="faq-more" href="carro-usado-vale-segurozinho.html">Ler a resposta completa →</a>
+        </article>
+        <article class="faq-card" data-busca="seguro auto carro seguro cobre totalmente franquia colisao parcial indenizacao fipe percentual perda total roubo furto o seguro cobre totalmente ou sempre fica uma parte para mim?">
+          <span class="faq-tag">Seguro auto</span>
+          <h3><a href="seguro-cobre-totalmente-franquia.html">O seguro cobre totalmente ou sempre fica uma parte para mim?</a></h3>
+          <p>Depende da cobertura contratada. Em colisão parcial, normalmente você paga a franquia e a seguradora paga o restante do conserto. Em roubo, furto ou perda total, a indenização segue o valor contratado, em geral um percentual da tabela FIPE. Na cotação, explicamos o que cobre e o que não cobre.</p>
+          <a class="faq-more" href="seguro-cobre-totalmente-franquia.html">Ler a resposta completa →</a>
+        </article>
+        <article class="faq-card" data-busca="seguro auto carro cancelar seguro vender carro vendi devolucao periodo nao usado reembolso cancelar apolice se eu vender o carro ou não quiser mais, posso cancelar o seguro?">
+          <span class="faq-tag">Seguro auto</span>
+          <h3><a href="cancelar-seguro-vender-carro.html">Se eu vender o carro ou não quiser mais, posso cancelar o seguro?</a></h3>
+          <p>Pode cancelar a qualquer momento. A seguradora devolve a parte referente ao período que ainda não foi usado, descontando o tempo já coberto e eventuais custos previstos na apólice. Se vendeu o carro, avise logo para não continuar pagando por um carro que não é mais seu.</p>
+          <a class="faq-more" href="cancelar-seguro-vender-carro.html">Ler a resposta completa →</a>
+        </article>
         </div>
       </div>
       <div class="faq-dots" id="faq-dots" aria-label="Posição nas perguntas"></div>
@@ -5281,7 +5316,7 @@ a.promotores-cta.promotores-cta-mobile{display:none}
 
 <script>
 (function(){
-  var perguntas=[{"tag": "Seguro auto", "q": "Seguro para motorista de aplicativo cobre passageiro?", "href": "seguro-motorista-aplicativo-cobre-passageiro.html", "kw": "seguro auto motorista aplicativo passageiro carro"}, {"tag": "Plano de saúde", "q": "Plano de saúde para MEI precisa de CNPJ há quanto tempo?", "href": "plano-saude-mei-cnpj-ha-quanto-tempo.html", "kw": "plano saude mei cnpj empresa"}, {"tag": "Saúde pet", "q": "Plano de saúde pet tem carência?", "href": "plano-saude-pet-tem-carencia.html", "kw": "plano saude pet carencia cachorro gato"}, {"tag": "Consórcio", "q": "Consórcio de carro contempla em quanto tempo?", "href": "consorcio-carro-contempla-em-quanto-tempo.html", "kw": "consorcio carro contempla lance sorteio"}, {"tag": "Seguro auto", "q": "Seguro auto para entregador de moto existe?", "href": "seguro-auto-entregador-moto-existe.html", "kw": "seguro auto moto entregador entrega aplicativo"}, {"tag": "Seguro auto", "q": "Seguro auto recusado pelo meu perfil, o que fazer?", "href": "seguro-auto-recusado-perfil-o-que-fazer.html", "kw": "seguro auto recusado perfil negado carro"}, {"tag": "Plano de saúde", "q": "Plano de saúde empresarial a partir de quantas vidas?", "href": "plano-saude-empresarial-quantas-vidas.html", "kw": "plano saude empresarial empresa vidas pme mei"}, {"tag": "Plano de saúde", "q": "Coparticipação no plano de saúde vale a pena?", "href": "coparticipacao-plano-saude-vale-a-pena.html", "kw": "plano saude coparticipacao mensalidade uso"}, {"tag": "Saúde pet", "q": "Plano pet cobre vacina e castração?", "href": "plano-pet-cobre-vacina-castracao.html", "kw": "plano pet vacina castracao cachorro gato saude"}, {"tag": "Consórcio", "q": "Lance no consórcio garante contemplação?", "href": "lance-consorcio-garante-contemplacao.html", "kw": "consorcio lance garante contemplacao carro"}, {"tag": "Consórcio", "q": "Consórcio compensa?", "href": "consorcio-compensa.html", "kw": "consorcio compensa vale a pena juros financiamento pressa planejamento carro imovel"}, {"tag": "Plano de saúde", "q": "Plano de saúde compensa ou é dinheiro jogado fora?", "href": "plano-saude-compensa.html", "kw": "plano saude compensa vale a pena dinheiro jogado fora protecao cirurgia exame mensalidade"}, {"tag": "Seguro auto", "q": "Seguro de carro vale a pena se eu nunca bati?", "href": "seguro-carro-vale-a-pena-nunca-bati.html", "kw": "seguro carro vale a pena nunca bati roubo batida terceiro indenizacao compensa"}, {"tag": "Saúde pet", "q": "Plano pet compensa?", "href": "plano-pet-compensa.html", "kw": "plano pet compensa vale a pena cachorro gato consulta vacina exame previsibilidade"}, {"tag": "Previdência", "q": "Previdência privada compensa ou guardo no banco?", "href": "previdencia-privada-compensa.html", "kw": "previdencia privada compensa vale a pena banco guardar aposentadoria taxa beneficio fiscal"}];
+  var perguntas=[{"tag": "Seguro auto", "q": "Seguro para motorista de aplicativo cobre passageiro?", "href": "seguro-motorista-aplicativo-cobre-passageiro.html", "kw": "seguro auto motorista aplicativo passageiro carro"}, {"tag": "Plano de saúde", "q": "Plano de saúde para MEI precisa de CNPJ há quanto tempo?", "href": "plano-saude-mei-cnpj-ha-quanto-tempo.html", "kw": "plano saude mei cnpj empresa"}, {"tag": "Saúde pet", "q": "Plano de saúde pet tem carência?", "href": "plano-saude-pet-tem-carencia.html", "kw": "plano saude pet carencia cachorro gato"}, {"tag": "Consórcio", "q": "Consórcio de carro contempla em quanto tempo?", "href": "consorcio-carro-contempla-em-quanto-tempo.html", "kw": "consorcio carro contempla lance sorteio"}, {"tag": "Seguro auto", "q": "Seguro auto para entregador de moto existe?", "href": "seguro-auto-entregador-moto-existe.html", "kw": "seguro auto moto entregador entrega aplicativo"}, {"tag": "Seguro auto", "q": "Seguro auto recusado pelo meu perfil, o que fazer?", "href": "seguro-auto-recusado-perfil-o-que-fazer.html", "kw": "seguro auto recusado perfil negado carro"}, {"tag": "Plano de saúde", "q": "Plano de saúde empresarial a partir de quantas vidas?", "href": "plano-saude-empresarial-quantas-vidas.html", "kw": "plano saude empresarial empresa vidas pme mei"}, {"tag": "Plano de saúde", "q": "Coparticipação no plano de saúde vale a pena?", "href": "coparticipacao-plano-saude-vale-a-pena.html", "kw": "plano saude coparticipacao mensalidade uso"}, {"tag": "Saúde pet", "q": "Plano pet cobre vacina e castração?", "href": "plano-pet-cobre-vacina-castracao.html", "kw": "plano pet vacina castracao cachorro gato saude"}, {"tag": "Consórcio", "q": "Lance no consórcio garante contemplação?", "href": "lance-consorcio-garante-contemplacao.html", "kw": "consorcio lance garante contemplacao carro"}, {"tag": "Consórcio", "q": "Consórcio compensa?", "href": "consorcio-compensa.html", "kw": "consorcio compensa vale a pena juros financiamento pressa planejamento carro imovel"}, {"tag": "Plano de saúde", "q": "Plano de saúde compensa ou é dinheiro jogado fora?", "href": "plano-saude-compensa.html", "kw": "plano saude compensa vale a pena dinheiro jogado fora protecao cirurgia exame mensalidade"}, {"tag": "Seguro auto", "q": "Seguro de carro vale a pena se eu nunca bati?", "href": "seguro-carro-vale-a-pena-nunca-bati.html", "kw": "seguro carro vale a pena nunca bati roubo batida terceiro indenizacao compensa"}, {"tag": "Saúde pet", "q": "Plano pet compensa?", "href": "plano-pet-compensa.html", "kw": "plano pet compensa vale a pena cachorro gato consulta vacina exame previsibilidade"}, {"tag": "Previdência", "q": "Previdência privada compensa ou guardo no banco?", "href": "previdencia-privada-compensa.html", "kw": "previdencia privada compensa vale a pena banco guardar aposentadoria taxa beneficio fiscal"}, {"tag": "Seguro auto", "q": "Fiz o seguro hoje, já começa a valer ou tem que esperar um mês?", "href": "seguro-carro-comeca-valer-quando.html", "kw": "seguro auto carro seguro carro comeca valer vigencia inicio apolice esperar mes proposta aceita primeira parcela"}, {"tag": "Seguro auto", "q": "Dá para parcelar o seguro do carro ou tem que pagar à vista?", "href": "seguro-carro-parcelar-ou-a-vista.html", "kw": "seguro auto carro seguro carro parcelar parcelado a vista boleto cartao juros mensalidade pagar por mes"}, {"tag": "Seguro auto", "q": "Meu carro é usado e já gastei para arrumar. Vale a pena fazer um segurozinho?", "href": "carro-usado-vale-segurozinho.html", "kw": "seguro auto carro carro usado segurozinho vale a pena guincho assistencia 24 horas quebrou estrada roubo furto"}, {"tag": "Seguro auto", "q": "O seguro cobre totalmente ou sempre fica uma parte para mim?", "href": "seguro-cobre-totalmente-franquia.html", "kw": "seguro auto carro seguro cobre totalmente franquia colisao parcial indenizacao fipe percentual perda total roubo furto"}, {"tag": "Seguro auto", "q": "Se eu vender o carro ou não quiser mais, posso cancelar o seguro?", "href": "cancelar-seguro-vender-carro.html", "kw": "seguro auto carro cancelar seguro vender carro vendi devolucao periodo nao usado reembolso cancelar apolice"}];
   function norm(s){return (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");}
   var input=document.getElementById("faq-busca"),box=document.getElementById("faq-sugestoes"),empty=document.getElementById("faq-sem-resultado");
   if(input&&box){
@@ -5301,117 +5336,88 @@ a.promotores-cta.promotores-cta-mobile{display:none}
   }
   var track=document.getElementById("faq-track"),dots=document.getElementById("faq-dots"),carousel=document.getElementById("faq-carrossel");
   if(track&&carousel){
-    /* Clique + loop infinito (faq-clique-loop-26-12):
-       - Clique sem arrastar abre a pagina: o ponteiro so e capturado depois
-         que o arrastar passa do limiar; antes disso o clique e natural do link.
-       - Loop continuo: clones dos 15 cartoes antes e depois dos reais; ao
-         passar do ultimo, o primeiro ja vem em seguida (clone identico) e a
-         posicao e normalizada sem transicao, sem voltar tudo (sem rewind). */
+    /* Carrossel infinito continuo (31/12): desliza sem parar a 38px/s,
+       um pouco mais devagar que os logos; clones identicos fazem o loop
+       sem voltar ao inicio. Pausa ao encostar, mouse ou foco. De vez em
+       quando um cartao visivel da uma aumentadinha (zoom) e volta. */
     var originais=Array.prototype.slice.call(track.children),total=originais.length;
-    function clonar(card){
+    originais.forEach(function(card){
       var c=card.cloneNode(true);
       c.classList.add("faq-clone");c.setAttribute("aria-hidden","true");
       Array.prototype.forEach.call(c.querySelectorAll("a"),function(a){a.setAttribute("tabindex","-1");});
-      return c;
-    }
-    for(var ci=total-1;ci>=0;ci--)track.insertBefore(clonar(originais[ci]),track.firstChild);
-    originais.forEach(function(card){track.appendChild(clonar(card));});
+      track.appendChild(c);
+    });
     var cards=Array.prototype.slice.call(track.children);
-    var pos=total,timer=null,normalizeTimer=null;
     var reduzido=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var pausaHover=false,pausaFoco=false;
+    var offset=0,half=0,paused=false,dragging=false,moved=0,startX=0,startOffset=0,last=null,suppressClick=false;
+    function measure(){half=cards[total].offsetLeft-cards[0].offsetLeft;}
+    function wrap(){if(!half)return;while(offset<=-half)offset+=half;while(offset>0)offset-=half;}
     function cardW(){return cards[0]?cards[0].offsetWidth+16:340;}
-    function indice(){return ((pos-total)%total+total)%total;}
-    function aplicar(animar){
-      if(animar===false)track.classList.add("faq-no-transition");
-      track.style.transform="translateX("+(-pos*cardW())+"px)";
-      if(dots){var atual=indice(),cnt=dots.querySelector(".faq-count"),bar=dots.querySelector(".faq-progress i");if(cnt)cnt.textContent=(atual+1)+" / "+total;if(bar)bar.style.width=((atual+1)/total*100)+"%";}
-      if(animar===false){void track.offsetWidth;track.classList.remove("faq-no-transition");}
+    function atualizaContador(){
+      if(!dots)return;
+      var atual=((Math.round(-offset/cardW())%total)+total)%total;
+      var cnt=dots.querySelector(".faq-count"),bar=dots.querySelector(".faq-progress i");
+      if(cnt)cnt.textContent=(atual+1)+" / "+total;
+      if(bar)bar.style.width=((atual+1)/total*100)+"%";
     }
-    function normalizar(){
-      if(pos>=total*2)pos-=total;
-      else if(pos<total)pos+=total;
-      else return;
-      aplicar(false);
+    if(dots)dots.innerHTML='<span class="faq-count" aria-hidden="true">1 / '+total+'</span><span class="faq-progress" aria-hidden="true"><i></i></span>';
+    measure();window.addEventListener("resize",function(){measure();wrap();});
+    function frame(t){
+      if(last===null)last=t;
+      var dt=Math.min(64,t-last);last=t;
+      if(!paused&&!dragging&&!reduzido&&!document.hidden){offset-=38*dt/1000;wrap();}
+      track.style.transform="translateX("+offset+"px)";
+      atualizaContador();
+      requestAnimationFrame(frame);
     }
-    function agendarNormalizar(){
-      if(normalizeTimer)clearTimeout(normalizeTimer);
-      if(pos>=total&&pos<total*2)return;
-      normalizeTimer=setTimeout(normalizar,reduzido?0:850);
+    requestAnimationFrame(frame);
+    /* Zoom que chama atencao: um cartao visivel por vez, a cada 3,6s. */
+    if(!reduzido){
+      var zoomTimer=null;
+      setInterval(function(){
+        if(paused||dragging||document.hidden)return;
+        var view=carousel.getBoundingClientRect(),best=null,bestDist=1e9;
+        cards.forEach(function(c){
+          var r=c.getBoundingClientRect();
+          if(r.right<view.left+20||r.left>view.right-20)return;
+          var d=Math.abs((r.left+r.right)/2-(view.left+view.right)/2);
+          if(d<bestDist){bestDist=d;best=c;}
+        });
+        if(!best)return;
+        cards.forEach(function(c){c.classList.remove("faq-zoom");});
+        best.classList.add("faq-zoom");
+        if(zoomTimer)clearTimeout(zoomTimer);
+        zoomTimer=setTimeout(function(){best.classList.remove("faq-zoom");},2200);
+      },3600);
     }
-    function go(n){
-      if(normalizeTimer)clearTimeout(normalizeTimer);
-      pos=n;aplicar(true);agendarNormalizar();
+    carousel.addEventListener("mouseenter",function(){paused=true;});
+    carousel.addEventListener("mouseleave",function(){paused=false;});
+    carousel.addEventListener("focusin",function(){paused=true;});
+    carousel.addEventListener("focusout",function(e){if(!carousel.contains(e.relatedTarget))paused=false;});
+    carousel.addEventListener("pointerdown",function(e){
+      if(e.pointerType==="mouse"&&e.button!==0)return;
+      dragging=true;moved=0;startX=e.clientX;startOffset=offset;paused=true;
+      carousel.classList.add("faq-dragging");
+    });
+    carousel.addEventListener("pointermove",function(e){
+      if(!dragging)return;
+      var dx=e.clientX-startX;
+      if(Math.abs(dx)>8&&moved===0){try{carousel.setPointerCapture(e.pointerId);}catch(err){}}
+      moved=Math.max(moved,Math.abs(dx));
+      offset=startOffset+dx;wrap();
+    });
+    function endDrag(){
+      if(!dragging)return;
+      dragging=false;carousel.classList.remove("faq-dragging");
+      if(moved>8){suppressClick=true;setTimeout(function(){suppressClick=false;},350);}
+      setTimeout(function(){paused=false;},600);
     }
-    function buildDots(){if(!dots)return;dots.innerHTML='<span class="faq-count" aria-hidden="true">1 / '+total+'</span><span class="faq-progress" aria-hidden="true"><i></i></span>';aplicar(false);}
-    function next(){go(pos+1);}
-    function start(){if(reduzido||timer||pausaHover||pausaFoco)return;timer=setInterval(next,4500);}
-    function stop(){if(timer){clearInterval(timer);timer=null;}}
-    function restart(){stop();start();}
-    carousel.addEventListener("mouseenter",function(){pausaHover=true;stop();});
-    carousel.addEventListener("mouseleave",function(){pausaHover=false;start();});
-    carousel.addEventListener("focusin",function(){pausaFoco=true;stop();});
-    carousel.addEventListener("focusout",function(e){if(!carousel.contains(e.relatedTarget)){pausaFoco=false;start();}});
-    /* Arrastar (dedo/mouse) sem roubar o clique: captura so apos o limiar. */
-    var drag=null,suppressClick=false;
-    function dragStart(x,y,id){
-      stop();
-      if(normalizeTimer)clearTimeout(normalizeTimer);
-      drag={x0:x,y0:y,id:id,dx:0,base:-pos*cardW(),moved:false,t0:Date.now()};
-    }
-    function dragMove(x,y){
-      if(!drag)return;
-      var dx=x-drag.x0,dy=y-drag.y0;
-      if(!drag.moved){
-        if(Math.abs(dy)>Math.abs(dx)&&Math.abs(dy)>12){dragCancel();return;}
-        if(Math.abs(dx)<=8)return;
-        drag.moved=true;
-        track.classList.add("faq-no-transition");carousel.classList.add("faq-dragging");
-        try{carousel.setPointerCapture(drag.id);}catch(err){}
-      }
-      var min=-(cards.length-1)*cardW(),tx=drag.base+dx;
-      if(tx>0)tx=tx*0.35; if(tx<min)tx=min+(tx-min)*0.35;
-      drag.dx=dx;track.style.transform="translateX("+tx+"px)";
-    }
-    function dragEnd(){
-      if(!drag)return;
-      var dx=drag.dx,dt=Math.max(1,Date.now()-drag.t0),vel=dx/dt,moved=drag.moved;
-      drag=null;track.classList.remove("faq-no-transition");carousel.classList.remove("faq-dragging");
-      if(moved){
-        suppressClick=true;setTimeout(function(){suppressClick=false;},350);
-        var alvo=pos;
-        if(dx<-40||vel<-0.35)alvo=pos+Math.max(1,Math.round(-dx/cardW()));
-        else if(dx>40||vel>0.35)alvo=pos-Math.max(1,Math.round(dx/cardW()));
-        go(alvo);
-      }
-      restart();
-    }
-    function dragCancel(){
-      if(!drag)return;var moved=drag.moved;drag=null;
-      track.classList.remove("faq-no-transition");carousel.classList.remove("faq-dragging");
-      if(moved)aplicar(true);
-      restart();
-    }
-    if(window.PointerEvent){
-      carousel.addEventListener("pointerdown",function(e){
-        if(e.pointerType==="mouse"&&e.button!==0)return;
-        dragStart(e.clientX,e.clientY,e.pointerId);
-      });
-      carousel.addEventListener("pointermove",function(e){if(drag&&e.pointerId===drag.id)dragMove(e.clientX,e.clientY);});
-      carousel.addEventListener("pointerup",function(e){if(drag&&e.pointerId===drag.id)dragEnd();});
-      carousel.addEventListener("pointercancel",dragCancel);
-    }else{
-      carousel.addEventListener("touchstart",function(e){var t=e.touches[0];dragStart(t.clientX,t.clientY,0);},{passive:true});
-      carousel.addEventListener("touchmove",function(e){var t=e.touches[0];dragMove(t.clientX,t.clientY);},{passive:true});
-      carousel.addEventListener("touchend",dragEnd,{passive:true});
-      carousel.addEventListener("touchcancel",dragCancel,{passive:true});
-    }
+    carousel.addEventListener("pointerup",endDrag);
+    carousel.addEventListener("pointercancel",endDrag);
     carousel.addEventListener("click",function(e){
       if(suppressClick){e.preventDefault();e.stopPropagation();}
     },true);
     carousel.addEventListener("dragstart",function(e){e.preventDefault();});
-    window.addEventListener("resize",function(){aplicar(false);});
-    buildDots();start();
   }
 })();
 </script>
