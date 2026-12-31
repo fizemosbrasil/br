@@ -783,6 +783,8 @@
       }
 
       function selecionarProduto(id){
+        // checklist-formulario-auto: checklist auto e o formulario de auto oficial (Gerbson, 29 e 31/12/2026).
+        if(id === "auto"){ window.location.href = "checklist-auto.html"; return; }
         selecionado = id;
         document.getElementById("err-produto").style.display = "none";
         PRODUTOS.forEach(function(p){
