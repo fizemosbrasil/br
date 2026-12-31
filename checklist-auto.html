@@ -533,6 +533,49 @@
       </fieldset>
     </section>
 
+    <section class="step" data-step="segundoCondutor" data-topic="Segundo condutor" data-rules="segundoCondutor" hidden>
+      <div class="q-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.5"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M16.5 5.6a3.5 3.5 0 0 1 0 5.8M18.5 14.8c1.7.7 2.8 2.4 2.8 4.7"/></svg></div>
+      <h2 tabindex="-1">Você deseja incluir um segundo condutor?</h2>
+      <fieldset data-field="segundoCondutor">
+        <legend hidden>Você deseja incluir um segundo condutor?</legend>
+        <div class="options cols-2">
+          <label class="opt-card"><input type="radio" name="segundoCondutor" value="Sim" /><span class="box"><span class="radio-dot"></span><span class="t">Sim</span></span></label>
+          <label class="opt-card"><input type="radio" name="segundoCondutor" value="Não" /><span class="box"><span class="radio-dot"></span><span class="t">Não</span></span></label>
+        </div>
+        <p class="err" id="err-segundoCondutor"></p>
+      </fieldset>
+    </section>
+
+    <section class="step" data-step="nomeSegundoCondutor" data-topic="Segundo condutor" data-rules="nomeSegundoCondutor" hidden>
+      <div class="q-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg></div>
+      <h2 tabindex="-1">Qual é o nome completo do segundo condutor?</h2>
+      <div class="field" data-field="nomeSegundoCondutor">
+        <label class="lbl" for="nomeSegundoCondutor" hidden>Nome completo do segundo condutor</label>
+        <input type="text" id="nomeSegundoCondutor" name="nomeSegundoCondutor" autocomplete="off" autocapitalize="words" enterkeyhint="next" placeholder="Ex.: João da Silva Santos" />
+        <p class="err" id="err-nomeSegundoCondutor"></p>
+      </div>
+    </section>
+
+    <section class="step" data-step="idadeSegundoCondutor" data-topic="Segundo condutor" data-rules="idadeSegundoCondutor" hidden>
+      <div class="q-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div>
+      <h2 tabindex="-1">Qual é a idade do segundo condutor?</h2>
+      <div class="field" data-field="idadeSegundoCondutor">
+        <label class="lbl" for="idadeSegundoCondutor" hidden>Idade do segundo condutor</label>
+        <input type="tel" id="idadeSegundoCondutor" name="idadeSegundoCondutor" inputmode="numeric" autocomplete="off" enterkeyhint="next" placeholder="Ex.: 35" maxlength="3" />
+        <p class="err" id="err-idadeSegundoCondutor"></p>
+      </div>
+    </section>
+
+    <section class="step" data-step="cpfSegundoCondutor" data-topic="Segundo condutor" data-rules="cpfSegundoCondutor" hidden>
+      <div class="q-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="11" r="2.2"/><path d="M5.5 16.5c.6-1.6 1.7-2.4 3-2.4s2.4.8 3 2.4M14.5 9.5H18M14.5 13H18"/></svg></div>
+      <h2 tabindex="-1">Qual é o CPF do segundo condutor?</h2>
+      <div class="field" data-field="cpfSegundoCondutor">
+        <label class="lbl" for="cpfSegundoCondutor" hidden>CPF do segundo condutor</label>
+        <input type="tel" id="cpfSegundoCondutor" name="cpfSegundoCondutor" inputmode="numeric" autocomplete="off" enterkeyhint="next" placeholder="000.000.000-00" maxlength="14" />
+        <p class="err" id="err-cpfSegundoCondutor"></p>
+      </div>
+    </section>
+
     <section class="step" data-step="obs" data-topic="Para terminar" data-rules="" hidden>
       <div class="q-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H9l-5 4V5a1 1 0 0 1 1-1z"/><path d="M8.5 9h7M8.5 12.5h4.5"/></svg></div>
       <h2 tabindex="-1">Algo mais que a equipe Fizemos precisa saber?</h2>
@@ -644,6 +687,8 @@
     return d.length > 4 ? d.slice(0,4) + "/" + d.slice(4) : d;
   });
   bindMask("cpf", maskCpf);
+  bindMask("cpfSegundoCondutor", maskCpf);
+  bindMask("idadeSegundoCondutor", function(v){ return digits(v).slice(0,3); });
   bindMask("nascimento", maskData);
   $("uf").addEventListener("input", function(){
     this.value = this.value.toUpperCase().replace(/[^A-Z]/g,"").slice(0,2);
@@ -1059,6 +1104,36 @@
       }},
     { key:"menor26", label:"Menor de 26 anos dirige", radio:true, test:function(){
         return radioVal("menor26") ? "" : "Marque se alguém com menos de 26 anos dirige o carro.";
+      }},
+    { key:"segundoCondutor", label:"Deseja incluir um segundo condutor", radio:true, test:function(){
+        return radioVal("segundoCondutor") ? "" : "Marque se você deseja incluir um segundo condutor.";
+      }},
+    { key:"nomeSegundoCondutor", label:"Nome completo do segundo condutor",
+      when:function(){ return radioVal("segundoCondutor") === "Sim"; },
+      test:function(){
+        var v = $("nomeSegundoCondutor").value.trim();
+        if(!v) return "Informe o nome completo do segundo condutor.";
+        if(v.split(/\s+/).length < 2) return "Informe o nome completo do segundo condutor, com nome e sobrenome.";
+        return "";
+      }},
+    { key:"idadeSegundoCondutor", label:"Idade do segundo condutor",
+      when:function(){ return radioVal("segundoCondutor") === "Sim"; },
+      test:function(){
+        var v = $("idadeSegundoCondutor").value.trim();
+        if(!v) return "Informe a idade do segundo condutor.";
+        var idade = parseInt(v, 10);
+        if(!/^\d+$/.test(v) || idade < 18)
+          return "O segundo condutor precisa ter 18 anos ou mais. Confira a idade.";
+        if(idade > 110) return "Confira a idade do segundo condutor.";
+        return "";
+      }},
+    { key:"cpfSegundoCondutor", label:"CPF do segundo condutor",
+      when:function(){ return radioVal("segundoCondutor") === "Sim"; },
+      test:function(){
+        var v = $("cpfSegundoCondutor").value.trim();
+        if(!v) return "Informe o CPF do segundo condutor.";
+        if(!cpfValido(v)) return "Confira o CPF do segundo condutor: os números não fecham.";
+        return "";
       }}
   ];
 
@@ -1118,6 +1193,8 @@
       if(el.getAttribute("data-step") === "nomeCondutor") return radioVal("principalCondutor") === "Não";
       if(el.getAttribute("data-step") === "bonus") return radioVal("seguroAnterior") === "Sim";
       if(el.getAttribute("data-step") === "portao") return radioVal("garagemCasa") === "Em garagem";
+      if(["nomeSegundoCondutor","idadeSegundoCondutor","cpfSegundoCondutor"].indexOf(el.getAttribute("data-step")) >= 0)
+        return radioVal("segundoCondutor") === "Sim";
       return true;
     });
   }
@@ -1232,6 +1309,18 @@
         showStep("portao", true);
         return;
       }
+      if(currentStepId === "segundoCondutor" && radioVal("segundoCondutor") === "Sim"){
+        showStep("nomeSegundoCondutor", true);
+        return;
+      }
+      if(currentStepId === "nomeSegundoCondutor" && radioVal("segundoCondutor") === "Sim"){
+        showStep("idadeSegundoCondutor", true);
+        return;
+      }
+      if(currentStepId === "idadeSegundoCondutor" && radioVal("segundoCondutor") === "Sim"){
+        showStep("cpfSegundoCondutor", true);
+        return;
+      }
       returnToSummary = false;
       showStep("resumo", true);
       return;
@@ -1258,7 +1347,7 @@
   });
   /* erro ao vivo: depois que o campo foi tocado ou quando já está
      completo mas inválido (ex.: CPF com os 11 números que não fecham) */
-  var completeLen = { whatsapp:14, placa:7, ano:9, cpf:14, nascimento:10 };
+  var completeLen = { whatsapp:14, placa:7, ano:9, cpf:14, nascimento:10, cpfSegundoCondutor:14 };
   rules.forEach(function(rule){
     /* CEP fora do erro ao vivo: nada de vermelho enquanto digita */
     if(rule.radio || rule.key === "cep") return;
@@ -1319,6 +1408,12 @@
       rows.push(["Portão da garagem", radioVal("portao"), "portao"]);
     rows.push(["Garagem no trabalho", radioVal("garagemTrabalho"), "garagemTrabalho"]);
     rows.push(["Menor de 26 anos dirige", radioVal("menor26"), "menor26"]);
+    rows.push(["Deseja incluir um segundo condutor?", radioVal("segundoCondutor"), "segundoCondutor"]);
+    if(radioVal("segundoCondutor") === "Sim"){
+      rows.push(["Nome do segundo condutor", $("nomeSegundoCondutor").value.trim(), "nomeSegundoCondutor"]);
+      rows.push(["Idade do segundo condutor", $("idadeSegundoCondutor").value.trim() + " anos", "idadeSegundoCondutor"]);
+      rows.push(["CPF do segundo condutor", $("cpfSegundoCondutor").value.trim(), "cpfSegundoCondutor"]);
+    }
     if($("obs").value.trim()) rows.push(["Observações", $("obs").value.trim(), "obs"]);
 
     $("summaryList").innerHTML = rows.map(function(r){
@@ -1394,6 +1489,13 @@
       garagem.push(["Portão da garagem", radioVal("portao")]);
     garagem.push(["Garagem fechada no trabalho", radioVal("garagemTrabalho")]);
 
+    var segundo = [["Deseja incluir um segundo condutor?", radioVal("segundoCondutor")]];
+    if(radioVal("segundoCondutor") === "Sim"){
+      segundo.push(["Nome completo", $("nomeSegundoCondutor").value.trim()]);
+      segundo.push(["Idade", $("idadeSegundoCondutor").value.trim() + " anos"]);
+      segundo.push(["CPF", $("cpfSegundoCondutor").value.trim()]);
+    }
+
     var sections = [
       { title:"Cliente", rows:[
         ["Nome completo", $("nome").value.trim()],
@@ -1408,6 +1510,7 @@
         ["Estado civil", radioVal("estadoCivil")],
         ["Menor de 26 anos dirige o carro", radioVal("menor26")]
       ]},
+      { title:"Segundo condutor", rows:segundo },
       { title:"Carro", rows:carro },
       { title:"Onde o carro dorme", rows:onde },
       { title:"Garagem", rows:garagem }
